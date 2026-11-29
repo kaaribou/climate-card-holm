@@ -20,7 +20,7 @@
  * - Pastilles d'état configurables (badges) pour n'importe quel thermostat
  */
 (() => {
-  const VERSION = "1.8.1";
+  const VERSION = "1.9.0";
   // Échappement HTML de toute valeur venant d'une entité, de ses attributs ou de la configuration avant insertion dans un gabarit.
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
   // ---------- textes (fr = comportement d'origine, langue choisie d'après Home Assistant) ----------
@@ -89,7 +89,7 @@
       w_heat_fail: "Défaut de chauffage détecté", w_heat_fail_sub: "La température ne monte pas malgré la chauffe", w_cool_fail: "Défaut de refroidissement détecté",
       w_locked: "Thermostat verrouillé", w_recalc: "Appareil piloté en cours de mise à jour", w_none: "Aucune alerte",
       lk_lock: "Verrouiller", lk_unlock: "Déverrouiller", lk_locked: "Commandes verrouillées : touchez le cadenas pour déverrouiller", lk_vt: "Verrouillé par Versatile Thermostat : touchez pour déverrouiller", lk_vt_open: "Déverrouillé : touchez pour verrouiller", lk_local_open: "Déverrouillé quelques secondes : touchez pour verrouiller", lk_code: "Code de verrouillage", lk_bad: "Code refusé", lk_title: "Verrouillage",
-      e_lock: "Verrouiller les commandes (anti-erreur au défilement)", e_lock_delay: "Durée du déverrouillage",
+      e_lock: "Verrouiller les commandes (anti-erreur au défilement)", e_lock_delay: "Durée du déverrouillage", e_animations: "Animations (braises, flocons, lueur)",
       w_off_sub: "Le thermostat est à l'arrêt.", w_ok_sub: "Le thermostat suit sa consigne normalement.",
       tp_left: "<b>{0}</b> encore {1}", tp_then: " · puis {0}", tp_cancel: "Annuler", tp_for: "Pendant",
       e_entity: "Entité climate", e_name: "Nom affiché", e_icon: "Icône (appareil éteint)", e_show_fan: "Ventilation", e_show_preset: "Préréglage (boost…)",
@@ -170,7 +170,7 @@
       w_heat_fail: "Heizungsausfall erkannt", w_heat_fail_sub: "Die Temperatur steigt trotz Heizen nicht", w_cool_fail: "Kühlungsausfall erkannt",
       w_locked: "Thermostat gesperrt", w_recalc: "Gesteuertes Gerät wird aktualisiert", w_none: "Keine Warnungen",
       lk_lock: "Sperren", lk_unlock: "Entsperren", lk_locked: "Bedienung gesperrt: Schloss antippen zum Entsperren", lk_vt: "Von Versatile Thermostat gesperrt: antippen zum Entsperren", lk_vt_open: "Entsperrt: antippen zum Sperren", lk_local_open: "Für einige Sekunden entsperrt: antippen zum Sperren", lk_code: "Sperrcode", lk_bad: "Code abgelehnt", lk_title: "Sperre",
-      e_lock: "Bedienung sperren (Schutz vor versehentlichem Verstellen beim Scrollen)", e_lock_delay: "Dauer der Entsperrung",
+      e_lock: "Bedienung sperren (Schutz vor versehentlichem Verstellen beim Scrollen)", e_lock_delay: "Dauer der Entsperrung", e_animations: "Animationen (Glut, Schneeflocken, Leuchten)",
       w_off_sub: "Der Thermostat ist ausgeschaltet.", w_ok_sub: "Der Thermostat folgt normal seinem Sollwert.",
       tp_left: "<b>{0}</b> noch {1}", tp_then: " · danach {0}", tp_cancel: "Abbrechen", tp_for: "Dauer",
       e_entity: "Klima-Entität", e_name: "Angezeigter Name", e_icon: "Symbol (Gerät aus)", e_show_fan: "Lüfter", e_show_preset: "Voreinstellung (Boost…)",
@@ -251,7 +251,7 @@
       w_heat_fail: "Heating failure detected", w_heat_fail_sub: "The temperature is not rising despite heating", w_cool_fail: "Cooling failure detected",
       w_locked: "Thermostat locked", w_recalc: "Controlled device is updating", w_none: "No alerts",
       lk_lock: "Lock", lk_unlock: "Unlock", lk_locked: "Controls locked: tap the padlock to unlock", lk_vt: "Locked by Versatile Thermostat: tap to unlock", lk_vt_open: "Unlocked: tap to lock", lk_local_open: "Unlocked for a few seconds: tap to lock", lk_code: "Lock code", lk_bad: "Code rejected", lk_title: "Lock",
-      e_lock: "Lock the controls (prevents accidental changes while scrolling)", e_lock_delay: "Unlock duration",
+      e_lock: "Lock the controls (prevents accidental changes while scrolling)", e_lock_delay: "Unlock duration", e_animations: "Animations (embers, snowflakes, glow)",
       w_off_sub: "The thermostat is off.", w_ok_sub: "The thermostat is following its setpoint normally.",
       tp_left: "<b>{0}</b> {1} left", tp_then: " · then {0}", tp_cancel: "Cancel", tp_for: "Duration",
       e_entity: "Climate entity", e_name: "Display name", e_icon: "Icon (device off)", e_show_fan: "Fan", e_show_preset: "Preset (boost…)",
@@ -424,7 +424,7 @@
       lk_bad: "Código rechazado",
       lk_title: "Bloqueo",
       e_lock: "Bloquear los controles (evita errores al desplazarse)",
-      e_lock_delay: "Duración del desbloqueo",
+      e_lock_delay: "Duración del desbloqueo", e_animations: "Animaciones (brasas, copos, brillo)",
       w_off_sub: "El termostato está apagado.",
       w_ok_sub: "El termostato sigue su consigna con normalidad.",
       tp_left: "<b>{0}</b> quedan {1}",
@@ -630,7 +630,7 @@
       lk_bad: "Codice rifiutato",
       lk_title: "Blocco",
       e_lock: "Blocca i comandi (evita errori scorrendo)",
-      e_lock_delay: "Durata dello sblocco",
+      e_lock_delay: "Durata dello sblocco", e_animations: "Animazioni (braci, fiocchi, bagliore)",
       w_off_sub: "Il termostato è spento.",
       w_ok_sub: "Il termostato segue normalmente il setpoint.",
       tp_left: "<b>{0}</b> ancora {1}",
@@ -836,7 +836,7 @@
       lk_bad: "Code geweigerd",
       lk_title: "Vergrendeling",
       e_lock: "Bediening vergrendelen (voorkomt vergissingen bij scrollen)",
-      e_lock_delay: "Duur van ontgrendeling",
+      e_lock_delay: "Duur van ontgrendeling", e_animations: "Animaties (gloed, sneeuwvlokken, schijnsel)",
       w_off_sub: "De thermostaat staat uit.",
       w_ok_sub: "De thermostaat volgt normaal zijn setpoint.",
       tp_left: "<b>{0}</b> nog {1}",
@@ -1042,7 +1042,7 @@
       lk_bad: "Código recusado",
       lk_title: "Bloqueio",
       e_lock: "Bloquear os comandos (evita erros ao deslizar)",
-      e_lock_delay: "Duração do desbloqueio",
+      e_lock_delay: "Duração do desbloqueio", e_animations: "Animações (brasas, flocos, brilho)",
       w_off_sub: "O termóstato está desligado.",
       w_ok_sub: "O termóstato segue normalmente a temperatura alvo.",
       tp_left: "<b>{0}</b> faltam {1}",
@@ -1248,7 +1248,7 @@
       lk_bad: "Kod odrzucony",
       lk_title: "Blokada",
       e_lock: "Zablokuj sterowanie (chroni przed pomyłkami przy przewijaniu)",
-      e_lock_delay: "Czas odblokowania",
+      e_lock_delay: "Czas odblokowania", e_animations: "Animacje (żar, płatki śniegu, poświata)",
       w_off_sub: "Termostat jest wyłączony.",
       w_ok_sub: "Termostat normalnie utrzymuje nastawę.",
       tp_left: "<b>{0}</b> jeszcze {1}",
@@ -1473,7 +1473,7 @@
     }
     setConfig(config) {
       if (!config || !config.entity) throw new Error(tr("err_entity"));
-      this._config = { show_fan: true, show_swing: true, show_preset: true, layout: "full", graph_hours: 24, ...config };
+      this._config = { show_fan: true, show_swing: true, show_preset: true, layout: "full", graph_hours: 24, animations: true, ...config };
       const rows = config.grid_options && config.grid_options.rows;
       this.toggleAttribute("fixed-rows", rows != null && rows !== "auto" && !isNaN(Number(rows)));
       this._opt = {};
@@ -1955,6 +1955,7 @@
 
       card.dataset.mode = mode;
       card.dataset.layout = this._compact ? "compact" : "full";
+      card.dataset.anim = this._config.animations === false ? "off" : "on";
       card.dataset.fx = mode === "heat" || mode === "cool" ? mode : mode === "fan_only" ? "fan" : mode === "off" ? "none" : "soft";
       card.classList.toggle("active", active && mode !== "off");
       card.style.setProperty("--m", meta.rgb);
@@ -2459,6 +2460,10 @@
         100% { transform: translate(calc(var(--dx) * -1), 320px); opacity: 0; }
       }
       @media (prefers-reduced-motion: reduce) { .fx, .glow { animation: none !important; } .fx { display: none; } }
+      /* animations désactivées (option animations: false) : ni particules ni mouvement, la lueur reste fixe */
+      ha-card[data-anim="off"] .fx { display: none; }
+      ha-card[data-anim="off"] .glow, ha-card[data-anim="off"] .badge ha-icon, ha-card[data-anim="off"] .dot,
+      ha-card[data-anim="off"] .chip.fan ha-icon, ha-card[data-anim="off"] .pill, ha-card[data-anim="off"] .lockb { animation: none !important; }
 
       /* ---------- layout ---------- */
       .wrap { position: relative; padding: 12px 12px 12px; display: flex; flex-direction: column; gap: 6px; height: 100%; box-sizing: border-box; }
@@ -2587,8 +2592,8 @@
         ha-card[data-layout="compact"] .mode span { display: inline; }
       }
       /* large : tout sur une ligne */
-      @container (min-width: 760px) {
-        ha-card[data-layout="compact"] .wrap { grid-template-columns: minmax(170px, 1fr) minmax(0, auto) auto auto; }
+      @container (min-width: 1000px) {
+        ha-card[data-layout="compact"] .wrap { grid-template-columns: minmax(240px, 1fr) minmax(0, auto) auto auto; }
         ha-card[data-layout="compact"] .head { grid-column: 1; grid-row: 1; }
         ha-card[data-layout="compact"] .modes { grid-column: 2; grid-row: 1; }
         ha-card[data-layout="compact"] .cstep { grid-column: 3; grid-row: 1; }
@@ -2597,11 +2602,12 @@
         ha-card[data-layout="compact"] .side:has(.chips:is([data-n="3"], [data-n="4"])) .modes { grid-column: 2; }
         ha-card[data-layout="compact"] .chips:is([data-n="3"], [data-n="4"]) { grid-column: 2 / -1; grid-row: 2; justify-self: end; }
         ha-card[data-layout="compact"] .chips:is([data-n="3"], [data-n="4"]) .chip { flex: 0 1 auto; }
-        ha-card[data-layout="compact"] .mode { height: 38px; padding: 0 10px; }
+        ha-card[data-layout="compact"] .mode { height: 38px; padding: 0 10px; flex: 0 0 auto; }
         ha-card[data-layout="compact"] .chip { height: 38px; }
       }
-      @container (min-width: 760px) and (max-width: 1000px) {
-        ha-card[data-layout="compact"] .modes[data-n="4"] .mode span { display: none; }
+      /* une ligne mais pas encore la place pour les libellés des modes : icônes seules, jamais tronquées */
+      @container (min-width: 1000px) and (max-width: 1200px) {
+        ha-card[data-layout="compact"] .mode span { display: none; }
       }
 
       /* ---------- modes ---------- */
@@ -2819,6 +2825,7 @@
               { name: "show_swing", selector: { boolean: {} } },
             ],
           },
+          { name: "animations", selector: { boolean: {} } },
           { name: "badges", selector: { entity: { multiple: true } } },
           {
             type: "grid", name: "", schema: [
@@ -2873,7 +2880,7 @@
         this._form.schema = isVt ? [...base, { name: "vtherm", selector: { boolean: {} } }, ...(vtOn ? vtExtra : [])] : base;
       }
       this._form.hass = this._hass;
-      this._form.data = { show_fan: true, show_preset: true, show_swing: true, layout: "full", main_value: "target", theme: "auto", graph_hours: 24, lock_delay: 30, vtherm_info: ["heat", "power", "ext", "bar"], ...this._config };
+      this._form.data = { show_fan: true, show_preset: true, show_swing: true, layout: "full", main_value: "target", theme: "auto", graph_hours: 24, animations: true, lock_delay: 30, vtherm_info: ["heat", "power", "ext", "bar"], ...this._config };
     }
   }
 

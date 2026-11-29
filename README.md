@@ -46,7 +46,14 @@ HOLM Climate Card remplace la carte thermostat pour vos entités `climate` (clim
 |---|---|
 | ![Volet de choix](docs/images/choix.png) | ![Historique](docs/images/graphique.png) |
 
-### 🆕 Nouveautés de la 1.8.1
+### 🆕 Nouveautés de la 1.9.0
+
+- 📏 **Le nom ne disparaît plus en vue compacte** ([#15](https://github.com/kaaribou/climate-card-holm/issues/15)) : sur une carte large mais pas assez pour tout aligner (vers 760 à 1000 px), le nom du thermostat était écrasé par le cadenas, la température, les modes et les options. La carte passe maintenant sur **une seule ligne** seulement à partir de 1000 px de large, avec les **modes en icônes** jusqu'à 1200 px, puis avec leurs libellés en entier (plus de « Cha… »). Voir [La vue compacte selon la largeur](#la-vue-compacte-selon-la-largeur).
+- ✨ **Animations désactivables** : nouvelle option `animations` (aussi dans l'éditeur). À `false`, plus de braises, flocons ni lueur qui respire : la carte garde ses couleurs mais ne bouge plus. Voir [Animations](#animations).
+
+![La vue compacte selon la largeur](docs/images/largeurs.png)
+
+### Nouveautés de la 1.8.1
 
 - 🔒 **Sécurité** : les noms et valeurs venant des entités (pastilles, volet « Pourquoi cet état ? », ventilation, préréglages, oscillation, préréglage minuté) sont maintenant échappés avant l'affichage. Un nom ou un attribut contenant `<` ou `"` s'affiche tel quel et ne peut plus exécuter de code.
 
@@ -159,6 +166,7 @@ Dans un tableau de bord en sections, la carte prend par défaut une demi-largeur
 | `badges` | Liste d'entités affichées en pastilles (4 au maximum) | — |
 | `lock` | Verrou anti-erreur : commandes bloquées tant qu'on n'a pas touché le cadenas | `false` |
 | `lock_delay` | Durée du déverrouillage (secondes) | `30` |
+| `animations` | Animations d'ambiance (braises, flocons, lueur qui respire, icônes qui tournent) ; `false` pour une carte immobile | `true` |
 | `vtherm` | Fonctions Versatile Thermostat (proposé dans l'éditeur seulement pour une entité VTherm) | `false` |
 | `vtherm_info` | Informations sous les commandes : `heat` (taux de chauffe), `power` (puissance moyenne), `ext` (température extérieure), `bar` (barre de chauffe) | toutes |
 | `vtherm_inhibition_bypass` | Interrupteur de bypass de l'inhibition (fourni par votre plugin d'inhibition) | — |
@@ -217,6 +225,26 @@ lock_delay: 20
 Le cadenas apparaît dans l'entête. Verrouillée, la carte reste lisible mais ses commandes sont grisées ; un toucher sur une commande fait trembler le cadenas. Un toucher sur le cadenas débloque la carte pendant `lock_delay` secondes (décompte affiché), un second toucher la reverrouille tout de suite.
 
 Avec un VTherm dont le verrouillage est configuré, le cadenas suit **le verrou de Versatile Thermostat** (voir plus bas), même sans l'option `lock`.
+
+### La vue compacte selon la largeur
+
+![La vue compacte selon la largeur](docs/images/largeurs.png)
+
+- **Moins de 1000 px** (en haut) : deux lignes. En haut le nom, le cadenas, la température et la consigne − / + ; en dessous les modes (avec leurs libellés dès 520 px) et les options.
+- **De 1000 à 1200 px** (au milieu) : tout sur une ligne, les modes en **icônes seules** pour laisser la place au nom.
+- **Plus de 1200 px** (en bas) : tout sur une ligne, les modes avec leurs libellés en entier.
+- Le nom garde toujours au moins 240 px : il n'est jamais écrasé par les commandes.
+- Très étroit (moins de 360 px) : les options passent sur leur propre ligne et la température est masquée.
+
+### Animations
+
+Par défaut, la carte vit selon l'usage : braises qui montent en chauffage, flocons qui tombent en clim, lueur qui respire, icône du mode qui scintille ou tourne, point d'état qui pulse, puce de ventilation qui tourne, pastille d'alerte qui clignote. Seulement quand l'appareil chauffe ou refroidit réellement.
+
+```yaml
+animations: false
+```
+
+Avec `animations: false` (« Animations » dans l'éditeur), tout cela s'arrête : la lueur reste fixe, aux couleurs du mode, et les particules disparaissent. Les animations s'arrêtent aussi d'elles-mêmes si votre appareil demande de réduire les animations.
 
 ### Pastilles d'état
 

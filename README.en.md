@@ -48,7 +48,14 @@ HOLM Climate Card replaces the thermostat card for your `climate` entities (air 
 |---|---|
 | ![Choice panel](docs/images/choix.png) | ![History](docs/images/graphique.png) |
 
-### 🆕 What's new in 1.8.1
+### 🆕 What's new in 1.9.0
+
+- 📏 **The name no longer disappears in the compact view** ([#15](https://github.com/kaaribou/climate-card-holm/issues/15)): on a card wide but not wide enough to line everything up (around 760 to 1000 px), the thermostat name was squeezed out by the lock, temperature, modes and options. The card now switches to **a single line** only from 1000 px wide, with **icon-only modes** up to 1200 px, then with their full labels (no more "Hea…"). See [Compact view by width](#compact-view-by-width).
+- ✨ **Animations can be turned off**: new `animations` option (also in the editor). Set to `false`, no more embers, snowflakes or breathing glow: the card keeps its colours but stays still. See [Animations](#animations).
+
+![Compact view by width](docs/images/largeurs.png)
+
+### What's new in 1.8.1
 
 - 🔒 **Security**: names and values coming from entities (badges, “Why this state?” sheet, fan, presets, swing, timed preset) are now escaped before being displayed. A name or attribute containing `<` or `"` is shown as is and can no longer run code.
 
@@ -163,6 +170,7 @@ In a sections dashboard, the card takes half the width by default: **two cards p
 | `badges` | List of entities shown as badges (4 at most) | — |
 | `lock` | Anti-mistake lock: controls blocked until the padlock is tapped | `false` |
 | `lock_delay` | Unlock duration (seconds) | `30` |
+| `animations` | Ambient animations (embers, snowflakes, breathing glow, spinning icons); `false` for a still card | `true` |
 | `vtherm` | Versatile Thermostat features (offered in the editor only for a VTherm entity) | `false` |
 | `vtherm_info` | Information below the controls: `heat` (heating rate), `power` (average power), `ext` (outdoor temperature), `bar` (heating bar) | all |
 | `vtherm_inhibition_bypass` | Inhibition bypass switch (provided by your inhibition plugin) | — |
@@ -221,6 +229,26 @@ lock_delay: 20
 The padlock appears in the header. While locked, the card stays readable but its controls are greyed out; tapping a control shakes the padlock. Tapping the padlock unlocks the card for `lock_delay` seconds (countdown shown), a second tap locks it again straight away.
 
 With a VTherm whose locking is configured, the padlock follows **the Versatile Thermostat lock** (see below), even without the `lock` option.
+
+### Compact view by width
+
+![Compact view by width](docs/images/largeurs.png)
+
+- **Below 1000 px** (top): two rows. On top the name, lock, temperature and − / + setpoint; below the modes (with labels from 520 px) and options.
+- **1000 to 1200 px** (middle): everything on one line, modes as **icons only** to leave room for the name.
+- **Above 1200 px** (bottom): everything on one line, modes with their full labels.
+- The name always keeps at least 240 px: it is never squeezed out by the controls.
+- Very narrow (below 360 px): options move to their own row and the temperature is hidden.
+
+### Animations
+
+By default the card comes alive with its use: rising embers when heating, falling snowflakes when cooling, a breathing glow, a flickering or spinning mode icon, a pulsing status dot, a spinning fan chip, a blinking alert badge. Only when the device is actually heating or cooling.
+
+```yaml
+animations: false
+```
+
+With `animations: false` ("Animations" in the editor), all of this stops: the glow stays still, in the mode's colours, and the particles disappear. Animations also stop on their own if your device asks for reduced motion.
 
 ### Status badges
 

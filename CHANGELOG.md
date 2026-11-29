@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.0
+- **Vue compacte : le nom ne disparaît plus** ([#15](https://github.com/kaaribou/climate-card-holm/issues/15)) : la présentation sur une seule ligne ne s'applique plus qu'à partir de 1000 px de large (au lieu de 760 px) et le nom garde au moins 240 px (au lieu de 170 px, entièrement pris par le cadenas et la température). De 1000 à 1200 px, modes en icônes seules ; au-delà, boutons de mode à la taille de leur libellé (plus de libellés tronqués).
+- **Animations désactivables** : nouvelle option `animations` (`true` par défaut), aussi dans l'éditeur. À `false` : particules masquées, lueur fixe, icônes, point d'état, puce de ventilation et pastilles d'alerte immobiles.
+- Traductions dans les 8 langues.
+
 ## 1.8.1
 - **Sécurité** : un helper d'échappement `esc` au niveau du module, utilisé par la carte et par le graphique (qui reprend l'ancien `_esc`, désormais aussi pour `'`). Sont échappés : pastilles (`friendly_name`, icône, valeur et unité des entités `badges`), pastilles VTherm, volet « Pourquoi cet état ? » (noms des entités `not_initialized_entities` / `unavailable_underlying_entities`, messages inconnus de `specific_states.messages`), puces et volets d'options (`fan_mode`, `preset_mode`, `swing_mode`, `swing_horizontal_mode`, liste du mode à l'arrêt automatique), boutons de mode et volet du préréglage minuté (`data-p` des `preset_modes`).
 - README : l'installation commence par la recherche directe dans HACS.
