@@ -20,7 +20,7 @@
  * - Pastilles d'état configurables (badges) pour n'importe quel thermostat
  */
 (() => {
-  const VERSION = "1.9.0";
+  const VERSION = "1.10.0";
   // Échappement HTML de toute valeur venant d'une entité, de ses attributs ou de la configuration avant insertion dans un gabarit.
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
   // ---------- textes (fr = comportement d'origine, langue choisie d'après Home Assistant) ----------
@@ -100,6 +100,7 @@
       e_vtherm_inhibition_bypass: "Interrupteur de bypass de l'inhibition (plugin d'inhibition)", e_vtherm_auto_start_stop: "Interrupteur auto-start/stop (automatique si vide)",
       e_layout_full: "Complète (avec la roue)", e_layout_compact: "Compacte (en largeur, sans la roue)",
       e_theme: "Thème", e_theme_auto: "Automatique (comme Home Assistant)", e_theme_dark: "Sombre", e_theme_light: "Clair", e_hidden_presets: "Préréglages masqués",
+      tmr: "Arrêt programmé", tmr_in: "Éteindre dans", tmr_start: "Démarrer", tmr_at: "Arrêt à {0}", tmr_paused: "En pause", tmr_pause: "Pause", tmr_resume: "Reprendre", tmr_cancel: "Annuler", tmr_off_note: "Le thermostat est éteint : le minuteur l'éteindra quand même à la fin.", tmr_noauto: "L'arrêt automatique n'est pas installé : à 0, rien ne s'éteindra.", tmr_install: "Installer", tmr_admin: "Un administrateur doit ouvrir ce menu une fois pour l'installer.", tmr_err: "Installation impossible : {0}", e_timer_entity: "Minuteur d'arrêt (entité timer)", e_timer_create: "Créer le minuteur et l'arrêt automatique", e_timer_ok: "Arrêt automatique installé ✓", e_timer_help: "Option : un bouton chronomètre sur la carte pour éteindre le thermostat après une durée choisie, avec le décompte.", e_hidden_modes: "Modes masqués",
       e_info_heat: "Taux de chauffe (%)", e_info_power: "Puissance moyenne (W)", e_info_ext: "Température extérieure", e_info_bar: "Barre de chauffe",
       g_temp: "Température", g_sensor: " · sonde", g_loading: "Chargement…", g_error: "Historique indisponible : {0}", g_nodata: "Aucune donnée de température sur cette période.",
       g_current: "Actuelle", g_min: "Min", g_max: "Max", g_avg: "Moyenne", g_heat: "Chauffe", g_cool: "Clim", g_setpoint: "consigne {0}°",
@@ -181,6 +182,7 @@
       e_vtherm_inhibition_bypass: "Schalter für den Bypass der Aussetzung (Inhibition-Plugin)", e_vtherm_auto_start_stop: "Auto-Start/Stopp-Schalter (automatisch, wenn leer)",
       e_layout_full: "Vollständig (mit Drehregler)", e_layout_compact: "Kompakt (breit, ohne Drehregler)",
       e_theme: "Design", e_theme_auto: "Automatisch (wie Home Assistant)", e_theme_dark: "Dunkel", e_theme_light: "Hell", e_hidden_presets: "Ausgeblendete Voreinstellungen",
+      tmr: "Abschalt-Timer", tmr_in: "Ausschalten in", tmr_start: "Starten", tmr_at: "Aus um {0}", tmr_paused: "Pausiert", tmr_pause: "Pause", tmr_resume: "Fortsetzen", tmr_cancel: "Abbrechen", tmr_off_note: "Das Thermostat ist aus: Der Timer schaltet es am Ende trotzdem aus.", tmr_noauto: "Die automatische Abschaltung ist nicht eingerichtet: Bei 0 wird nichts ausgeschaltet.", tmr_install: "Einrichten", tmr_admin: "Ein Administrator muss dieses Menü einmal öffnen, um sie einzurichten.", tmr_err: "Einrichtung nicht möglich: {0}", e_timer_entity: "Abschalt-Timer (Timer-Entität)", e_timer_create: "Timer und automatische Abschaltung erstellen", e_timer_ok: "Automatische Abschaltung eingerichtet ✓", e_timer_help: "Option: eine Stoppuhr-Taste auf der Karte, um das Thermostat nach einer gewählten Dauer auszuschalten, mit Countdown.", e_hidden_modes: "Ausgeblendete Modi",
       e_info_heat: "Heizrate (%)", e_info_power: "Mittlere Leistung (W)", e_info_ext: "Außentemperatur", e_info_bar: "Heizbalken",
       g_temp: "Temperatur", g_sensor: " · Sensor", g_loading: "Wird geladen…", g_error: "Verlauf nicht verfügbar: {0}", g_nodata: "Keine Temperaturdaten in diesem Zeitraum.",
       g_current: "Aktuell", g_min: "Min", g_max: "Max", g_avg: "Mittel", g_heat: "Heizen", g_cool: "Kühlen", g_setpoint: "Sollwert {0}°",
@@ -262,6 +264,7 @@
       e_vtherm_inhibition_bypass: "Inhibition bypass switch (inhibition plugin)", e_vtherm_auto_start_stop: "Auto-start/stop switch (automatic if empty)",
       e_layout_full: "Full (with dial)", e_layout_compact: "Compact (wide, without dial)",
       e_theme: "Theme", e_theme_auto: "Automatic (follows Home Assistant)", e_theme_dark: "Dark", e_theme_light: "Light", e_hidden_presets: "Hidden presets",
+      tmr: "Off timer", tmr_in: "Turn off in", tmr_start: "Start", tmr_at: "Off at {0}", tmr_paused: "Paused", tmr_pause: "Pause", tmr_resume: "Resume", tmr_cancel: "Cancel", tmr_off_note: "The thermostat is off: the timer will still turn it off at the end.", tmr_noauto: "The automatic turn-off is not installed: nothing will turn off at 0.", tmr_install: "Install", tmr_admin: "An administrator must open this menu once to install it.", tmr_err: "Could not install: {0}", e_timer_entity: "Off timer (timer entity)", e_timer_create: "Create the timer and the automatic turn-off", e_timer_ok: "Automatic turn-off installed ✓", e_timer_help: "Option: a stopwatch button on the card to turn the thermostat off after a chosen time, with a countdown.", e_hidden_modes: "Hidden modes",
       e_info_heat: "Heating rate (%)", e_info_power: "Average power (W)", e_info_ext: "Outdoor temperature", e_info_bar: "Heating bar",
       g_temp: "Temperature", g_sensor: " · sensor", g_loading: "Loading…", g_error: "History unavailable: {0}", g_nodata: "No temperature data for this period.",
       g_current: "Current", g_min: "Min", g_max: "Max", g_avg: "Average", g_heat: "Heating", g_cool: "Cooling", g_setpoint: "setpoint {0}°",
@@ -450,6 +453,7 @@
       e_layout_full: "Completa (con la rueda)",
       e_layout_compact: "Compacta (a lo ancho, sin la rueda)",
       e_theme: "Tema", e_theme_auto: "Automático (como Home Assistant)", e_theme_dark: "Oscuro", e_theme_light: "Claro", e_hidden_presets: "Preajustes ocultos",
+      tmr: "Apagado programado", tmr_in: "Apagar en", tmr_start: "Iniciar", tmr_at: "Apagado a las {0}", tmr_paused: "En pausa", tmr_pause: "Pausa", tmr_resume: "Reanudar", tmr_cancel: "Cancelar", tmr_off_note: "El termostato está apagado: el temporizador lo apagará igualmente al final.", tmr_noauto: "El apagado automático no está instalado: al llegar a 0 no se apagará nada.", tmr_install: "Instalar", tmr_admin: "Un administrador debe abrir este menú una vez para instalarlo.", tmr_err: "No se pudo instalar: {0}", e_timer_entity: "Temporizador de apagado (entidad timer)", e_timer_create: "Crear el temporizador y el apagado automático", e_timer_ok: "Apagado automático instalado ✓", e_timer_help: "Opción: un botón de cronómetro en la tarjeta para apagar el termostato tras el tiempo elegido, con cuenta atrás.", e_hidden_modes: "Modos ocultos",
       e_info_heat: "Tasa de calefacción (%)",
       e_info_power: "Potencia media (W)",
       e_info_ext: "Temperatura exterior",
@@ -656,6 +660,7 @@
       e_layout_full: "Completa (con la ghiera)",
       e_layout_compact: "Compatta (in larghezza, senza ghiera)",
       e_theme: "Tema", e_theme_auto: "Automatico (come Home Assistant)", e_theme_dark: "Scuro", e_theme_light: "Chiaro", e_hidden_presets: "Preset nascosti",
+      tmr: "Spegnimento programmato", tmr_in: "Spegni tra", tmr_start: "Avvia", tmr_at: "Spegnimento alle {0}", tmr_paused: "In pausa", tmr_pause: "Pausa", tmr_resume: "Riprendi", tmr_cancel: "Annulla", tmr_off_note: "Il termostato è spento: il timer lo spegnerà comunque alla fine.", tmr_noauto: "Lo spegnimento automatico non è installato: a 0 non si spegnerà nulla.", tmr_install: "Installa", tmr_admin: "Un amministratore deve aprire questo menu una volta per installarlo.", tmr_err: "Installazione impossibile: {0}", e_timer_entity: "Timer di spegnimento (entità timer)", e_timer_create: "Crea il timer e lo spegnimento automatico", e_timer_ok: "Spegnimento automatico installato ✓", e_timer_help: "Opzione: un pulsante cronometro sulla scheda per spegnere il termostato dopo il tempo scelto, con conto alla rovescia.", e_hidden_modes: "Modalità nascoste",
       e_info_heat: "Tasso di riscaldamento (%)",
       e_info_power: "Potenza media (W)",
       e_info_ext: "Temperatura esterna",
@@ -862,6 +867,7 @@
       e_layout_full: "Volledig (met draaiknop)",
       e_layout_compact: "Compact (breed, zonder draaiknop)",
       e_theme: "Thema", e_theme_auto: "Automatisch (zoals Home Assistant)", e_theme_dark: "Donker", e_theme_light: "Licht", e_hidden_presets: "Verborgen voorinstellingen",
+      tmr: "Uitschakeltimer", tmr_in: "Uitschakelen over", tmr_start: "Starten", tmr_at: "Uit om {0}", tmr_paused: "Gepauzeerd", tmr_pause: "Pauze", tmr_resume: "Hervatten", tmr_cancel: "Annuleren", tmr_off_note: "De thermostaat staat uit: de timer schakelt hem aan het einde toch uit.", tmr_noauto: "De automatische uitschakeling is niet geïnstalleerd: bij 0 wordt niets uitgeschakeld.", tmr_install: "Installeren", tmr_admin: "Een beheerder moet dit menu één keer openen om het te installeren.", tmr_err: "Installeren mislukt: {0}", e_timer_entity: "Uitschakeltimer (timer-entiteit)", e_timer_create: "Timer en automatische uitschakeling maken", e_timer_ok: "Automatische uitschakeling geïnstalleerd ✓", e_timer_help: "Optie: een stopwatchknop op de kaart om de thermostaat na een gekozen tijd uit te schakelen, met aftelling.", e_hidden_modes: "Verborgen modi",
       e_info_heat: "Verwarmingsgraad (%)",
       e_info_power: "Gemiddeld vermogen (W)",
       e_info_ext: "Buitentemperatuur",
@@ -1068,6 +1074,7 @@
       e_layout_full: "Completa (com a roda)",
       e_layout_compact: "Compacta (em largura, sem a roda)",
       e_theme: "Tema", e_theme_auto: "Automático (como o Home Assistant)", e_theme_dark: "Escuro", e_theme_light: "Claro", e_hidden_presets: "Predefinições ocultas",
+      tmr: "Desligar programado", tmr_in: "Desligar em", tmr_start: "Iniciar", tmr_at: "Desliga às {0}", tmr_paused: "Em pausa", tmr_pause: "Pausa", tmr_resume: "Retomar", tmr_cancel: "Cancelar", tmr_off_note: "O termóstato está desligado: o temporizador desliga-o na mesma no fim.", tmr_noauto: "O desligar automático não está instalado: ao chegar a 0 nada será desligado.", tmr_install: "Instalar", tmr_admin: "Um administrador tem de abrir este menu uma vez para o instalar.", tmr_err: "Não foi possível instalar: {0}", e_timer_entity: "Temporizador para desligar (entidade timer)", e_timer_create: "Criar o temporizador e o desligar automático", e_timer_ok: "Desligar automático instalado ✓", e_timer_help: "Opção: um botão de cronómetro no cartão para desligar o termóstato após o tempo escolhido, com contagem decrescente.", e_hidden_modes: "Modos ocultos",
       e_info_heat: "Taxa de aquecimento (%)",
       e_info_power: "Potência média (W)",
       e_info_ext: "Temperatura exterior",
@@ -1274,6 +1281,7 @@
       e_layout_full: "Pełny (z pokrętłem)",
       e_layout_compact: "Kompaktowy (szeroki, bez pokrętła)",
       e_theme: "Motyw", e_theme_auto: "Automatyczny (jak Home Assistant)", e_theme_dark: "Ciemny", e_theme_light: "Jasny", e_hidden_presets: "Ukryte ustawienia",
+      tmr: "Wyłącznik czasowy", tmr_in: "Wyłącz za", tmr_start: "Start", tmr_at: "Wyłączenie o {0}", tmr_paused: "Wstrzymany", tmr_pause: "Pauza", tmr_resume: "Wznów", tmr_cancel: "Anuluj", tmr_off_note: "Termostat jest wyłączony: timer i tak go wyłączy na końcu.", tmr_noauto: "Automatyczne wyłączanie nie jest zainstalowane: po dojściu do 0 nic się nie wyłączy.", tmr_install: "Zainstaluj", tmr_admin: "Administrator musi raz otworzyć to menu, aby je zainstalować.", tmr_err: "Nie można zainstalować: {0}", e_timer_entity: "Wyłącznik czasowy (encja timer)", e_timer_create: "Utwórz timer i automatyczne wyłączanie", e_timer_ok: "Automatyczne wyłączanie zainstalowane ✓", e_timer_help: "Opcja: przycisk stopera na karcie, aby wyłączyć termostat po wybranym czasie, z odliczaniem.", e_hidden_modes: "Ukryte tryby",
       e_info_heat: "Stopień grzania (%)",
       e_info_power: "Średnia moc (W)",
       e_info_ext: "Temperatura zewnętrzna",
@@ -1403,6 +1411,10 @@
   };
   const VT_ASS_REASONS = ["hvac_off_auto_start_stop", "hvac_fan_only_auto_start_stop", "hvac_dry_auto_start_stop"];
   const VT_DURATIONS = [[30, "30 min"], [60, "1 h"], [120, "2 h"], [240, "4 h"]];
+  const TIMER_DURATIONS = [15, 30, 60, 120, 240, 480];
+  // décompte : 0:42, 12:05, 1:23:45
+  const clock = (sec) => { sec = Math.max(0, Math.round(sec)); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), x = sec % 60;
+    return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`; };
   const durTxt = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? " " + String(m % 60).padStart(2, "0") : ""}` : `${Math.max(0, Math.round(m))} min`);
   const SWING_META = {
     off: { icon: "mdi:arrow-oscillating-off" },
@@ -1499,16 +1511,45 @@
 
     set hass(hass) {
       if (!hass || !hass.states) return;   // certaines cartes conteneurs (expander-card…) transmettent d'abord un hass vide (#9)
+      const prev = this._hass;
       this._hass = hass;
       if (!this._config) return;
       setLang(hass, this._config);
       if (this._lang !== LANG) { this._lang = LANG; this._built = false; }   // textes fixes du DOM : reconstruire
+      // Home Assistant transmet à chaque carte chaque changement d'état de la maison (souvent plusieurs par seconde) :
+      // on ne redessine que si quelque chose que la carte affiche a changé (#17, merci @toxity)
+      if (this._built && prev && !this._needsRender(prev, hass)) return;
       this._so = hass.states[this._config.entity];
       this._ss = this._config.temperature_sensor ? hass.states[this._config.temperature_sensor] : null;
       this._prune();
       if (!this._built) this._build();
       if (!this._drag) this._render();
     }
+
+    // entités lues pour dessiner : thermostat, sonde, pastilles, minuteur, aides VTherm et automatisation d'arrêt.
+    // Gardées tant que la config et le registre des entités ne changent pas (trouver les aides parcourt le registre).
+    _watched() {
+      const c = this._config, reg = this._hass && this._hass.entities;
+      if (this._w && this._wCfg === c && this._wReg === reg) return this._w;
+      this._wCfg = c; this._wReg = reg;
+      return (this._w = [c.entity, c.temperature_sensor, ...(c.badges || []).slice(0, 4), c.timer_entity, this._tmAutoEntity(),
+        ...(c.vtherm ? [this._inhSwitch(), this._assSwitch(), this._assModeSel()] : [])].filter(Boolean));
+    }
+    // une valeur optimiste attend encore la confirmation de Home Assistant
+    _optPending() {
+      const live = (o) => !!o && Date.now() - o.ts < OPTIMISTIC_TTL;
+      return Object.values(this._opt).some(live) || [this._vtOpt, this._lkOpt, this._assOpt, this._assModeOpt].some(live);
+    }
+    _needsRender(prev, hass) {
+      // on redessine tant qu'une valeur est en attente, et une fois de plus quand elle expire
+      const pending = this._optPending(), was = this._wasPending;
+      this._wasPending = pending;
+      if (pending || was) return true;
+      if (prev.themes !== hass.themes || prev.locale !== hass.locale || prev.language !== hass.language || prev.entities !== hass.entities) return true;
+      return this._watched().some((id) => prev.states[id] !== hass.states[id]);
+    }
+    // de retour à l'écran (changement de vue…) : un dessin, qui relance aussi les décomptes
+    connectedCallback() { if (this._built && this._so && !this._drag) this._render(); }
 
     // ---------- optimistic state ----------
     _prune() {
@@ -1567,6 +1608,7 @@
               <div class="status" id="statusbox"><span class="dot"></span><span id="status"></span><ha-icon class="why" id="why" icon="mdi:information-outline"></ha-icon></div>
             </div>
             <button class="lockb" id="lockb"><ha-icon id="locki" icon="mdi:lock"></ha-icon><span id="lockt"></span></button>
+            <button class="tmb" id="tmb" title="${tr("tmr")}"><ha-icon id="tmi" icon="mdi:timer-outline"></ha-icon><span id="tmt"></span></button>
             <button class="hcur curbtn" id="hcur" title="${tr("history")}"><ha-icon icon="mdi:home-thermometer-outline"></ha-icon><span id="hcurt"></span></button>
           </div>
           <div class="vb" id="vb"></div>
@@ -1629,6 +1671,7 @@
         this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: this._config.entity }, bubbles: true, composed: true }));
       });
       $("lockb").addEventListener("click", (e) => { e.stopPropagation(); this._toggleLock(); });
+      $("tmb").addEventListener("click", (e) => { e.stopPropagation(); if (this._guard()) return; this._sheet = "timer"; this._renderSheet(); });
       const openGraph = (e) => { e.stopPropagation(); this._openGraph(); };
       $("hcur").addEventListener("click", openGraph);
       $("curb").addEventListener("click", openGraph);
@@ -2010,10 +2053,14 @@
 
       this._renderModes(mode, a.hvac_modes || []);
       this._renderChips(a);
+      this._renderTimer();
       if (this._sheet && this._sheet !== "lock") this._renderSheet();
     }
 
-    disconnectedCallback() { if (this._tick) { clearInterval(this._tick); this._tick = null; } }
+    disconnectedCallback() {
+      if (this._tick) { clearInterval(this._tick); this._tick = null; }
+      if (this._tmTick) { clearInterval(this._tmTick); this._tmTick = null; }
+    }
 
     _renderBadges(vt) {
       const box = this.$("vb");
@@ -2159,7 +2206,9 @@
 
     _renderModes(mode, modes) {
       const box = this.$("modes");
-      const list = PRIMARY_MODES.filter((m) => m === "off" || modes.includes(m));
+      // modes masqués (#16) : plus proposés, mais celui en cours reste affiché
+      const hidden = Array.isArray(this._config.hidden_modes) ? this._config.hidden_modes : [];
+      const list = PRIMARY_MODES.filter((m) => (m === "off" || modes.includes(m)) && !hidden.includes(m));
       if (!list.includes(mode) && MODE_META[mode]) list.push(mode);
       const key = list.join(",") + "|" + mode;
       if (box._key === key) return;
@@ -2207,7 +2256,7 @@
       if (this._vtOn() && a.preset_modes && a.preset_modes.length) {
         const vt = this._vt();
         const tm = vt.timed;
-        defs.push({ key: "timed", title: tr("timed"), icon: "mdi:timer-outline", label: tm ? durTxt(tm.remaining ?? 0) : tr("timer"), hot: !!tm, value: tm ? Math.round(tm.remaining ?? 0) : "", options: [], custom: "timed" });
+        defs.push({ key: "timed", title: tr("timed"), icon: "mdi:timer-sand", label: tm ? durTxt(tm.remaining ?? 0) : tr("timer"), hot: !!tm, value: tm ? Math.round(tm.remaining ?? 0) : "", options: [], custom: "timed" });
       }
       if (cfg.show_swing && a.swing_modes && a.swing_modes.length) {
         const v = this._val("swing_mode");
@@ -2249,6 +2298,11 @@
         return this._renderWhySheet($("opts"));
       }
       if (this._sheet === "assmode") return this._renderAssModeSheet($("opts"));
+      if (this._sheet === "timer") {
+        if (!this._config.timer_entity) return this._closeSheet();
+        $("sheet-t").textContent = tr("tmr");
+        return this._renderTimerSheet($("opts"));
+      }
       const d = (this._defs || []).find((x) => x.key === this._sheet);
       if (!d) return this._closeSheet();
       $("sheet-t").textContent = d.title;
@@ -2357,6 +2411,110 @@
       const c = box.querySelector("[data-cancel]");
       if (c) c.addEventListener("click", () => { this._vtCall("cancel_timed_preset", {}); this._closeSheet(); this._render(); });
       this._card.classList.add("sheet-open");
+    }
+    // ---------- minuteur d'arrêt : une entité timer de Home Assistant ; à la fin, une automatisation éteint le thermostat ----------
+    _tmState() {
+      const id = this._config.timer_entity, st = id && this._hass && this._hass.states[id];
+      if (!st) return null;
+      const a = st.attributes || {};
+      const hms = (v) => { const p = String(v || "").split(":").map(Number); return p.length === 3 && p.every((x) => !isNaN(x)) ? (p[0] * 3600 + p[1] * 60 + p[2]) : 0; };
+      if (st.state === "active" && a.finishes_at) {
+        const end = new Date(a.finishes_at).getTime();
+        return { state: "active", left: Math.max(0, Math.round((end - Date.now()) / 1000)), end };
+      }
+      if (st.state === "paused") return { state: "paused", left: hms(a.remaining) };
+      return { state: "idle", left: 0 };
+    }
+    _tmAutoId() {
+      const t = String(this._config.timer_entity || "").split(".")[1] || "", c = String(this._config.entity || "").split(".")[1] || "";
+      return `holm_climate_off_${t}_${c}`.slice(0, 120);
+    }
+    // l'automatisation d'arrêt existe-t-elle ? (son « id » est l'identifiant donné à la création)
+    _tmAutoEntity() {
+      if (!this._config.timer_entity || !this._hass) return null;
+      const id = this._tmAutoId();
+      const k = Object.keys(this._hass.states).find((e) => e.startsWith("automation.") && this._hass.states[e].attributes.id === id);
+      return k || null;
+    }
+    _renderTimer() {
+      const b = this.$("tmb");
+      const tm = this._config.timer_entity ? this._tmState() : null;
+      b.style.display = this._config.timer_entity ? "" : "none";
+      const on = !!tm && tm.state !== "idle";
+      b.classList.toggle("on", on);
+      b.classList.toggle("paused", !!tm && tm.state === "paused");
+      this.$("tmi").setAttribute("icon", tm && tm.state === "paused" ? "mdi:timer-pause-outline" : "mdi:timer-outline");
+      this.$("tmt").textContent = on ? clock(tm.left) : "";
+      // décompte à la seconde (le texte seulement, pas toute la carte)
+      if (tm && tm.state === "active") {
+        if (!this._tmTick) this._tmTick = setInterval(() => {
+          const t = this._tmState();
+          if (!t || t.state !== "active") { clearInterval(this._tmTick); this._tmTick = null; return; }
+          this.$("tmt").textContent = clock(t.left);
+          const big = this.shadowRoot.getElementById("tmbig");
+          if (big) big.textContent = clock(t.left);
+        }, 1000);
+      } else if (this._tmTick) { clearInterval(this._tmTick); this._tmTick = null; }
+    }
+    _renderTimerSheet(box) {
+      const tm = this._tmState() || { state: "idle", left: 0 };
+      const durs = (Array.isArray(this._config.timer_durations) && this._config.timer_durations.length ? this._config.timer_durations : TIMER_DURATIONS).map(Number).filter((m) => m > 0);
+      if (!durs.includes(this._tmPick)) this._tmPick = durs.includes(60) ? 60 : durs[0];
+      const hhmm = (ms) => new Date(ms).toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" });
+      const admin = !!(this._hass.user && this._hass.user.is_admin);
+      const auto = !!this._tmAutoEntity();
+      const warn = auto ? "" : `<div class="tmw"><ha-icon icon="mdi:alert-outline"></ha-icon><span>${tr("tmr_noauto")} ${admin ? "" : tr("tmr_admin")}</span>${admin ? `<button class="tpc" data-install>${tr("tmr_install")}</button>` : ""}</div>`;
+      const err = this._tmErr ? `<div class="tmw bad"><span>${esc(tr("tmr_err", this._tmErr))}</span></div>` : "";
+      box.dataset.n = "timer";
+      if (tm.state === "idle") {
+        const end = Date.now() + this._tmPick * 60000;
+        box.innerHTML = `${warn}${err}
+          <div class="tmd" title="${tr("tmr_in")}">${durs.map((m) => `<button class="opt${m === this._tmPick ? " on" : ""}" data-m="${m}"><span>${esc(durTxt(m))}</span></button>`).join("")}</div>
+          ${this._val("state") === "off" ? `<div class="tpl tmn">${tr("tmr_off_note")}</div>` : ""}
+          <button class="tmgo" data-start><ha-icon icon="mdi:play"></ha-icon><span>${tr("tmr_start")}</span><small>· ${esc(tr("tmr_at", hhmm(end)))}</small></button>`;
+      } else {
+        const end = tm.state === "active" ? tm.end : null;
+        box.innerHTML = `${warn}${err}
+          <div class="tmc${tm.state === "paused" ? " paused" : ""}"><b id="tmbig">${clock(tm.left)}</b><small>${tm.state === "paused" ? tr("tmr_paused") : esc(tr("tmr_at", hhmm(end)))}</small></div>
+          <div class="tmr3">
+            <button class="opt" data-add="15"><ha-icon icon="mdi:timer-plus-outline"></ha-icon><span>+15 min</span></button>
+            <button class="opt" data-pause><ha-icon icon="${tm.state === "paused" ? "mdi:play" : "mdi:pause"}"></ha-icon><span>${tm.state === "paused" ? tr("tmr_resume") : tr("tmr_pause")}</span></button>
+            <button class="opt" data-cancel><ha-icon icon="mdi:close"></ha-icon><span>${tr("tmr_cancel")}</span></button>
+          </div>`;
+      }
+      const id = this._config.timer_entity, call = (svc, data) => this._hass.callService("timer", svc, { entity_id: id, ...(data || {}) });
+      const dur = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}:00`;
+      box.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => { this._tmPick = Number(b.dataset.m); this._renderTimerSheet(box); }));
+      const q = (sel) => box.querySelector(sel);
+      if (q("[data-start]")) q("[data-start]").addEventListener("click", () => { call("start", { duration: dur(this._tmPick) }); this._closeSheet(); });
+      if (q("[data-add]")) q("[data-add]").addEventListener("click", () => {
+        // « timer.change » ne peut pas dépasser la durée de départ : on relance avec le temps restant + 15 min
+        const t = this._tmState() || tm, sec = t.left + 900;
+        call("start", { duration: `${String(Math.floor(sec / 3600)).padStart(2, "0")}:${String(Math.floor((sec % 3600) / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}` });
+        if (t.state === "paused") setTimeout(() => call("pause"), 400);   // en pause : il le reste
+      });
+      if (q("[data-pause]")) q("[data-pause]").addEventListener("click", () => call(tm.state === "paused" ? "start" : "pause"));
+      if (q("[data-cancel]")) q("[data-cancel]").addEventListener("click", () => { call("cancel"); this._closeSheet(); });
+      if (q("[data-install]")) q("[data-install]").addEventListener("click", async () => {
+        this._tmErr = null;
+        try { await HolmClimateCard.installTimerAuto(this._hass, this._config, this._tmAutoId()); }
+        catch (e) { this._tmErr = (e && (e.body && e.body.message || e.message)) || String(e); }
+        this._w = null;   // l'automatisation créée entre dans la liste des entités suivies
+        setTimeout(() => this._sheet === "timer" && this._renderTimerSheet(box), 1500);
+      });
+      this._card.classList.add("sheet-open");
+    }
+    // crée (ou remplace) l'automatisation : quand le minuteur arrive à 0, le thermostat s'éteint
+    static installTimerAuto(hass, config, autoId) {
+      const name = config.name || (hass.states[config.entity] && hass.states[config.entity].attributes.friendly_name) || config.entity;
+      return hass.callApi("POST", `config/automation/config/${autoId}`, {
+        alias: `HOLM Climate — ${tr("tmr")} ${name}`,
+        description: "Créée par la carte HOLM Climate : éteint le thermostat quand le minuteur arrive à 0.",
+        triggers: [{ trigger: "event", event_type: "timer.finished", event_data: { entity_id: config.timer_entity } }],
+        conditions: [],
+        actions: [{ action: "climate.turn_off", target: { entity_id: config.entity } }],
+        mode: "single",
+      });
     }
     _openGraph() {
       let dlg = document.querySelector("holm-climate-graph");
@@ -2472,7 +2630,35 @@
         color: rgb(255,196,92); background: rgba(255,196,92,.14); box-shadow: inset 0 0 0 1px rgba(255,196,92,.3); font: 600 12px inherit; font-variant-numeric: tabular-nums; }
       .lockb.open { color: var(--tx2); background: rgba(var(--ov),.06); box-shadow: inset 0 0 0 1px rgba(var(--ov),.08); }
       .lockb ha-icon { --mdc-icon-size: 17px; }
-      ha-card[data-layout] .lockb:not([style*="none"]) + .hcur { margin-left: 0; }
+      ha-card[data-layout] .lockb:not([style*="none"]) + .hcur, ha-card[data-layout] .lockb:not([style*="none"]) + .tmb { margin-left: 0; }
+      /* minuteur d'arrêt : chronomètre dans l'entête, décompte quand il tourne */
+      .tmb { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; height: 30px; min-width: 30px; padding: 0 7px; border: 0; border-radius: 10px; cursor: pointer;
+        color: var(--tx2); background: rgba(var(--ov),.06); box-shadow: inset 0 0 0 1px rgba(var(--ov),.08); font: 700 12.5px inherit; font-variant-numeric: tabular-nums; }
+      .tmb ha-icon { --mdc-icon-size: 17px; }
+      .tmb span:empty { display: none; }
+      .tmb.on { color: rgb(var(--m)); background: rgba(var(--m), .16); box-shadow: inset 0 0 0 1px rgba(var(--m), .4); }
+      .tmb.on ha-icon { animation: tmpulse 2s ease-in-out infinite; }
+      .tmb.paused { color: var(--tx2); background: rgba(var(--ov),.08); box-shadow: inset 0 0 0 1px rgba(var(--ov),.18); }
+      .tmb.paused ha-icon { animation: none; }
+      @keyframes tmpulse { 50% { opacity: .45; } }
+      ha-card[data-anim="off"] .tmb ha-icon { animation: none; }
+      .tmw, .tmc, .tmr3, .tmgo, .tmn, .tmd { grid-column: 1 / -1; }
+      .tmd { display: grid; grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 5px; }
+      .tmd .opt { justify-content: center; padding: 0 4px; }
+      .tmw { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-radius: 12px; font-size: 12px; color: rgb(255,196,92); background: rgba(255,196,92,.12); box-shadow: inset 0 0 0 1px rgba(255,196,92,.3); }
+      .tmw > span { flex: 1 1 160px; min-width: 0; }
+      .tmw ha-icon { --mdc-icon-size: 17px; }
+      .tmw.bad { color: rgb(255,110,110); background: rgba(255,110,110,.12); box-shadow: inset 0 0 0 1px rgba(255,110,110,.3); }
+      .tmn { font-size: 11.5px; color: var(--tx2); text-transform: none; letter-spacing: 0; }
+      .tmgo { display: flex; align-items: center; justify-content: center; gap: 7px; height: 40px; border-radius: 12px; font-weight: 700; font-size: 14px;
+        color: #fff; background: linear-gradient(135deg, rgba(var(--m), .95), rgba(var(--m), .7)); box-shadow: 0 6px 18px -8px rgba(var(--m), .9); }
+      .tmgo small { font-weight: 500; opacity: .85; font-size: 12px; }
+      .tmgo ha-icon { --mdc-icon-size: 19px; }
+      .tmc { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0 0 2px; }
+      .tmc b { font-size: 34px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: rgb(var(--m)); line-height: 1.1; }
+      .tmc.paused b { color: var(--tx2); }
+      .tmc small { font-size: 12px; color: var(--tx2); }
+      .tmr3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
       .lockb.nudge { animation: lknudge .45s ease; }
       @keyframes lknudge { 20%,60% { transform: translateX(-3px) scale(1.08); } 40%,80% { transform: translateX(3px) scale(1.08); } }
       ha-card.locked .modes, ha-card.locked .chips, ha-card.locked .step, ha-card.locked .cstep, ha-card.locked #knob { opacity: .45; filter: saturate(.5); }
@@ -2578,12 +2764,21 @@
       .ctgt { min-width: 50px; text-align: center; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
       .ctgt sup { font-size: .5em; color: var(--tx2); font-weight: 500; }
       ha-card[data-mode="off"] .ctgt { color: rgba(230,240,245,.5); }
+      /* mobile (#16) : le nom a toute la première ligne (avec verrou, minuteur et température) ;
+         modes et consigne en dessous, options sur leur propre ligne */
+      @container (max-width: 560px) {
+        ha-card[data-layout="compact"] .head { grid-column: 1 / -1; grid-row: 1; }
+        ha-card[data-layout="compact"] .cstep { grid-column: 2; grid-row: 2; }
+        ha-card[data-layout="compact"] .modes,
+        ha-card[data-layout="compact"] .side:has(.chips[data-n="0"]) .modes,
+        ha-card[data-layout="compact"] .side:has(.chips:is([data-n="3"], [data-n="4"])) .modes { grid-column: 1; grid-row: 2; }
+        ha-card[data-layout="compact"] .chips { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; }
+        ha-card[data-layout="compact"] .chip { flex: 1 1 0; min-width: 0; }
+      }
       /* très étroit : options sous les modes */
       @container (max-width: 360px) {
         ha-card[data-layout="compact"] .chips { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; }
         ha-card[data-layout="compact"] .chip { flex: 1 1 0; min-width: 0; }
-        ha-card[data-layout="compact"] .modes { grid-column: 1 / -1; }
-        ha-card[data-layout="compact"] .hcur { display: none; }
         ha-card[data-layout="compact"] .status { overflow: visible; }
         ha-card[data-layout="compact"] .chips[data-n="4"] .chip span { display: none; }
         ha-card[data-layout="compact"] .chips[data-n="4"] .chip ha-icon { --mdc-icon-size: 20px; }
@@ -2836,6 +3031,7 @@
         ];
         this._base = f.schema;
         f.computeLabel = (s) => (has("e_" + s.name) ? tr("e_" + s.name) : s.name);
+        f.computeHelper = (s) => (s.name === "timer_entity" ? tr("e_timer_help") : undefined);
         f.addEventListener("value-changed", (ev) => {
           ev.stopPropagation();
           const v = { ...ev.detail.value };
@@ -2844,6 +3040,8 @@
           if (!v.language) delete v.language;
           if (!v.theme || v.theme === "auto") delete v.theme;
           if (!Array.isArray(v.hidden_presets) || !v.hidden_presets.length) delete v.hidden_presets;
+          if (!Array.isArray(v.hidden_modes) || !v.hidden_modes.length) delete v.hidden_modes;
+          if (!v.timer_entity) delete v.timer_entity;
           if (Number(v.graph_hours) === 24) delete v.graph_hours;
           if (!v.lock) { delete v.lock; delete v.lock_delay; } else if (v.lock_delay == null || v.lock_delay === "" || Number(v.lock_delay) === 30) delete v.lock_delay;
           if (!v.vtherm) { delete v.vtherm; delete v.vtherm_info; delete v.vtherm_inhibition_bypass; delete v.vtherm_auto_start_stop; delete v.vtherm_auto_start_stop_mode; }
@@ -2858,12 +3056,18 @@
         });
         this._form = f;
         this.appendChild(f);
+        this._tmBox = document.createElement("div");
+        this._tmBox.className = "tmbox";
+        this._tmBox.style.cssText = "margin:12px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px";
+        this.appendChild(this._tmBox);
       }
+      this._renderTimerBox();
       const so = this._config.entity && this._hass.states[this._config.entity];
       const isVt = !!(so && HolmClimateCard.isVTherm(so.attributes)) || !!this._config.vtherm;
       const vtOn = isVt && !!this._config.vtherm;
       const presetList = (so && so.attributes.preset_modes) || [];
-      const key = `${isVt}|${vtOn}|${presetList.join(",")}`;
+      const modeList = (so && so.attributes.hvac_modes) || [];
+      const key = `${isVt}|${vtOn}|${presetList.join(",")}|${modeList.join(",")}`;
       if (this._isVt !== key) {
         this._isVt = key;
         const vtExtra = [
@@ -2876,14 +3080,60 @@
         ];
         // préréglages masqués (#10) : choix parmi ceux du thermostat
         const presetField = presetList.length ? [{ name: "hidden_presets", selector: { select: { multiple: true, mode: "list", options: presetList.map((p) => ({ value: p, label: has("preset_" + p) ? tr("preset_" + p) : p })) } } }] : [];
-        const base = [...this._base, ...presetField];
-        this._form.schema = isVt ? [...base, { name: "vtherm", selector: { boolean: {} } }, ...(vtOn ? vtExtra : [])] : base;
+        // modes masqués (#16) : choix parmi ceux du thermostat
+        const modeField = modeList.length > 1 ? [{ name: "hidden_modes", selector: { select: { multiple: true, mode: "list", options: modeList.map((m) => ({ value: m, label: MODE_META[m] ? modeLabel(m) : m })) } } }] : [];
+        const base = [...this._base, ...modeField, ...presetField];
+        // minuteur d'arrêt en dernier : juste au-dessus du bouton « Créer le minuteur »
+        const timerField = [{ name: "timer_entity", selector: { entity: { domain: "timer" } } }];
+        this._form.schema = isVt ? [...base, { name: "vtherm", selector: { boolean: {} } }, ...(vtOn ? vtExtra : []), ...timerField] : [...base, ...timerField];
       }
       this._form.hass = this._hass;
       this._form.data = { show_fan: true, show_preset: true, show_swing: true, layout: "full", main_value: "target", theme: "auto", graph_hours: 24, animations: true, lock_delay: 30, vtherm_info: ["heat", "power", "ext", "bar"], ...this._config };
     }
   }
 
+
+  // éditeur : bouton « Créer le minuteur et l'arrêt automatique » (administrateurs) et état de l'automatisation
+  HolmClimateCardEditor.prototype._renderTimerBox = function () {
+    const box = this._tmBox, h = this._hass, c = this._config;
+    if (!box || !h) return;
+    const admin = !!(h.user && h.user.is_admin);
+    const tid = c.timer_entity, cobj = String(c.entity || "").split(".")[1] || "";
+    const autoId = tid ? `holm_climate_off_${String(tid).split(".")[1] || ""}_${cobj}`.slice(0, 120) : null;
+    const auto = autoId && Object.keys(h.states).some((e) => e.startsWith("automation.") && h.states[e].attributes.id === autoId);
+    const key = `${admin}|${tid}|${auto}|${c.entity}|${this._tmBusy}|${this._tmMsg}`;
+    if (box._key === key) return;
+    box._key = key;
+    const btn = (txt, act) => `<button data-act="${act}" style="height:36px;padding:0 14px;border-radius:10px;border:0;cursor:pointer;font:600 13px inherit;color:#fff;background:var(--primary-color)"${this._tmBusy ? " disabled" : ""}>${esc(txt)}</button>`;
+    let html = "";
+    if (!c.entity) html = "";
+    else if (!tid) html = admin ? btn(tr("e_timer_create"), "create") : "";
+    else if (auto) html = `<span style="color:var(--success-color, #43a047)">${esc(tr("e_timer_ok"))}</span>`;
+    else html = `<span style="color:var(--warning-color, #ffa000)">${esc(tr("tmr_noauto"))}</span>${admin ? btn(tr("tmr_install"), "install") : `<span>${esc(tr("tmr_admin"))}</span>`}`;
+    if (this._tmMsg) html += `<span style="color:var(--error-color, #db4437)">${esc(this._tmMsg)}</span>`;
+    box.innerHTML = html;
+    const go = async (act) => {
+      this._tmBusy = true; this._tmMsg = null; this._renderTimerBox();
+      try {
+        let cfg = this._config;
+        if (act === "create") {
+          const so = h.states[cfg.entity];
+          const name = cfg.name || (so && so.attributes.friendly_name) || cfg.entity;
+          const r = await h.callWS({ type: "timer/create", name: `${tr("tmr")} ${name}`, icon: "mdi:timer-outline", restore: true });
+          cfg = { ...cfg, timer_entity: `timer.${r.id}` };
+        }
+        const aid = `holm_climate_off_${cfg.timer_entity.split(".")[1]}_${cobj}`.slice(0, 120);
+        await HolmClimateCard.installTimerAuto(h, cfg, aid);
+        if (cfg !== this._config) {
+          this._config = cfg;
+          this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: cfg }, bubbles: true, composed: true }));
+        }
+      } catch (e) { this._tmMsg = tr("tmr_err", (e && (e.body && e.body.message || e.message)) || String(e)); }
+      this._tmBusy = false;
+      setTimeout(() => { box._key = null; this._renderTimerBox(); }, 1200);
+    };
+    box.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => go(b.dataset.act)));
+  };
 
   // ======================================================================
   // Fenêtre « historique de la température » (ouverte au toucher sur la température)

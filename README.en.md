@@ -22,6 +22,7 @@ HOLM Climate Card replaces the thermostat card for your `climate` entities (air 
 - ⚡ **Instant response**: the screen changes right away, without waiting for the device (ideal with cloud-controlled air conditioners, often slow to respond).
 - 📱 **Two sizes**: compact (2 cards per row on mobile) or wide (dial on the left, controls on the right), automatically depending on the space available.
 - 📏 **Compact view** (`layout: compact`): no dial and very low — the − / + setpoint sits next to the name, modes and options just below; at full width everything fits on **a single line**.
+- ⏱️ **Off timer** (optional): a stopwatch in the header, pick 15 min to 8 h, the countdown shows and the thermostat turns off at the end, even with the browser closed (Home Assistant timer and automation created in one click from the editor).
 - 🌡️ **Sensor of your choice** and **graph**: the temperature can come from another sensor; tapping it opens the history (24 h by default, 6 h / 48 h / 7 d) with the setpoint and heating / cooling periods.
 - 🔒 **Min / max setpoints**: limit the dial and buttons (e.g. 18 to 23 °C).
 - 🏷️ **Status badges** (`badges`): up to 4 entities shown under the name (window, presence, humidity…), for any thermostat.
@@ -48,7 +49,21 @@ HOLM Climate Card replaces the thermostat card for your `climate` entities (air 
 |---|---|
 | ![Choice panel](docs/images/choix.png) | ![History](docs/images/graphique.png) |
 
-### 🆕 What's new in 1.9.0
+### 🆕 What's new in 1.10.0
+
+- ⏱️ **Off timer**: a stopwatch button in the header. Pick a duration (15 min, 30 min, 1 h, 2 h, 4 h, 8 h), tap **Start**: the countdown shows on the button and the thermostat **turns off at the end**. The timer runs in Home Assistant (a `timer` entity): it keeps going while the phone sleeps, and the turn-off happens even with no page open. In the editor, a **Create the timer and the automatic turn-off** button sets everything up. See [Off timer](#off-timer).
+- 📱 **Compact view on mobile: the name is no longer cut** ([#16](https://github.com/kaaribou/climate-card-holm/issues/16)): with the lock (Versatile Thermostat) and the temperature, the name became “Par…”. Below 560 px wide, the name, lock, timer and temperature get the whole first row; modes and the − / + setpoint move below, options to their own row.
+- 🙈 **Hidden modes** ([#16](https://github.com/kaaribou/climate-card-holm/issues/16)): new `hidden_modes` option (also in the editor) to stop offering a useless mode, e.g. **Off** or **Cool**. The current mode still shows if active.
+- ⚡ **Lighter card** ([#17](https://github.com/kaaribou/climate-card-holm/issues/17), thanks @toxity): it no longer redraws on every state change in the house, only when an entity it shows changes (thermostat, sensor, badges, timer, VTherm switches). Roughly ten times less work on a wall tablet.
+- Versatile Thermostat's **Timer** button (timed preset) now uses an hourglass icon, so it is not confused with the off timer.
+
+| Off timer (compact view) | Compact view on mobile |
+|---|---|
+| ![Off timer](docs/images/minuteur.png) | ![Compact view on mobile](docs/images/compacte-mobile.png) |
+
+*Screenshots in French — the card follows the language of your Home Assistant profile.*
+
+### What's new in 1.9.0
 
 - 📏 **The name no longer disappears in the compact view** ([#15](https://github.com/kaaribou/climate-card-holm/issues/15)): on a card wide but not wide enough to line everything up (around 760 to 1000 px), the thermostat name was squeezed out by the lock, temperature, modes and options. The card now switches to **a single line** only from 1000 px wide, with **icon-only modes** up to 1200 px, then with their full labels (no more "Hea…"). See [Compact view by width](#compact-view-by-width).
 - ✨ **Animations can be turned off**: new `animations` option (also in the editor). Set to `false`, no more embers, snowflakes or breathing glow: the card keeps its colours but stays still. See [Animations](#animations).
@@ -164,6 +179,9 @@ In a sections dashboard, the card takes half the width by default: **two cards p
 | `main_value` | Large value in the centre of the dial: `target` (setpoint, reading below) or `current` (measured temperature, setpoint below) | `target` |
 | `theme` | `auto` (follows Home Assistant's light / dark mode), `dark` or `light` | `auto` |
 | `hidden_presets` | Presets not to offer, e.g. `[none]` to hide **Normal** | — |
+| `hidden_modes` | Modes not to offer, e.g. `[off]` to hide **Off** or `[cool]` to hide **Cool** | — |
+| `timer_entity` | `timer` entity of the [off timer](#off-timer): shows the stopwatch button | — |
+| `timer_durations` | Durations offered by the off timer, in minutes | `[15, 30, 60, 120, 240, 480]` |
 | `min_temp` / `max_temp` | Minimum / maximum allowed setpoint (within the device's limits) | device limits |
 | `temperature_sensor` | Temperature sensor shown (otherwise the device's own) | — |
 | `graph_hours` | Graph duration when opened (hours) | `24` |
@@ -230,6 +248,48 @@ The padlock appears in the header. While locked, the card stays readable but its
 
 With a VTherm whose locking is configured, the padlock follows **the Versatile Thermostat lock** (see below), even without the `lock` option.
 
+### Off timer
+
+To turn the thermostat off after a chosen time (“the AC for one more hour, then off”).
+
+**Setup** (once, by an administrator): at the bottom of the card editor, **Create the timer and the automatic turn-off**. The card creates:
+- a Home Assistant timer (*Settings → Devices & services → Helpers*), which keeps its countdown across restarts;
+- an automation “HOLM Climate — Off timer *name*”: when the timer reaches 0, the thermostat turns off (`climate.turn_off`).
+
+You can also pick an existing timer in **Off timer**: if the automation is missing, the editor and the panel offer **Install**.
+
+![The timer in the editor](docs/images/editeur-minuteur.png)
+
+| Element | What it is for |
+|---|---|
+| **Stopwatch** in the header (grey) | No off timer running. A tap opens the choice panel. |
+| **Coloured stopwatch with countdown** (“42:01”, “1:24:26”) | Off timer running: time left before turn-off, updated every second, in the mode's colour (orange heating, blue cooling). The icon pulses gently. |
+| **Grey stopwatch with countdown and pause icon** | Off timer paused: the time left is frozen. |
+| **Durations** (15 min … 8 h) | Pick the duration; the selected one is outlined. Configurable with `timer_durations`. |
+| **Start · Off at 17:32** | Starts the countdown; shows the planned turn-off time. |
+| **Big countdown** and “Off at …” | In the panel while counting down: time left and turn-off time (or “Paused”). |
+| **+15 min** | Adds a quarter of an hour to the time left (a paused timer stays paused). |
+| **Pause / Resume** | Freezes the countdown, then restarts it. |
+| **Cancel** | Stops the countdown: the thermostat will not be turned off. |
+| **Orange banner “The automatic turn-off is not installed”** | The timer exists but not the automation: nothing would turn off at 0. **Install** button for an administrator. |
+| **“The thermostat is off” note** | Reminder when scheduling a turn-off on a device that is already off. |
+
+![The off timer in the full view](docs/images/minuteur-complete.png)
+
+Not to be confused with the **Timer** button (hourglass) of the [Versatile Thermostat features](#versatile-thermostat), which applies a preset for a while.
+
+### Hidden modes
+
+```yaml
+type: custom:holm-climate-card
+entity: climate.bureau
+hidden_modes: [off]
+```
+
+Modes ticked in **Hidden modes** are no longer offered (here **Off**: only Heat and Cool remain). If the thermostat switches to a hidden mode on its own, it still shows so the state stays readable.
+
+![Hidden modes](docs/images/modes-masques.png)
+
 ### Compact view by width
 
 ![Compact view by width](docs/images/largeurs.png)
@@ -238,7 +298,8 @@ With a VTherm whose locking is configured, the padlock follows **the Versatile T
 - **1000 to 1200 px** (middle): everything on one line, modes as **icons only** to leave room for the name.
 - **Above 1200 px** (bottom): everything on one line, modes with their full labels.
 - The name always keeps at least 240 px: it is never squeezed out by the controls.
-- Very narrow (below 360 px): options move to their own row and the temperature is hidden.
+- **Below 560 px** (mobile): the name, lock, timer and temperature use the whole first row; modes and the − / + setpoint move to the second row, options to the third. The name is no longer cut (#16).
+- Very narrow (below 360 px): options move to their own row.
 
 ### Animations
 

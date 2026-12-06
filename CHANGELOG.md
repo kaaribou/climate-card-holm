@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.0
+- **Arrêt programmé** : option `timer_entity` (entité `timer`) et `timer_durations` (minutes, `[15, 30, 60, 120, 240, 480]` par défaut). Bouton chronomètre dans l'entête avec décompte à la seconde (couleur du mode ; gris et icône pause en pause) ; volet : durées, **Démarrer** avec l'heure d'arrêt, puis grand décompte, **+15 min**, **Pause / Reprendre**, **Annuler**. Le décompte tourne dans Home Assistant (`timer.start` / `pause` / `cancel`). À 0, une automatisation (`holm_climate_off_<minuteur>_<thermostat>`, déclencheur `timer.finished`) appelle `climate.turn_off`. Éditeur : bouton **Créer le minuteur et l'arrêt automatique** (administrateurs : `timer/create` avec `restore`, puis l'automatisation) ; bandeau et bouton **Installer** si l'automatisation manque.
+- **Vue compacte sous 560 px** ([#16](https://github.com/kaaribou/climate-card-holm/issues/16)) : l'entête (nom, cadenas, minuteur, température) prend toute la première ligne ; modes et consigne en deuxième ligne, options en troisième. La température n'est plus masquée sous 360 px.
+- **Modes masqués** ([#16](https://github.com/kaaribou/climate-card-holm/issues/16)) : option `hidden_modes`, aussi dans l'éditeur (cases à cocher des modes du thermostat). Le mode en cours reste affiché.
+- **Performances** ([#17](https://github.com/kaaribou/climate-card-holm/issues/17), proposé par @toxity) : `set hass` ne redessine que si l'état d'une entité suivie (thermostat, sonde, pastilles, minuteur, automatisation d'arrêt, aides VTherm), le thème, la langue ou le registre des entités a changé, ou tant qu'une valeur optimiste est en attente. Un dessin au retour à l'écran (`connectedCallback`).
+- Préréglage temporaire de Versatile Thermostat : icône sablier (`mdi:timer-sand`) sur sa puce **Minuteur**.
+- Traductions dans les 8 langues.
+
 ## 1.9.0
 - **Vue compacte : le nom ne disparaît plus** ([#15](https://github.com/kaaribou/climate-card-holm/issues/15)) : la présentation sur une seule ligne ne s'applique plus qu'à partir de 1000 px de large (au lieu de 760 px) et le nom garde au moins 240 px (au lieu de 170 px, entièrement pris par le cadenas et la température). De 1000 à 1200 px, modes en icônes seules ; au-delà, boutons de mode à la taille de leur libellé (plus de libellés tronqués).
 - **Animations désactivables** : nouvelle option `animations` (`true` par défaut), aussi dans l'éditeur. À `false` : particules masquées, lueur fixe, icônes, point d'état, puce de ventilation et pastilles d'alerte immobiles.

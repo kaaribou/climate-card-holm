@@ -22,6 +22,7 @@ HOLM Climate Card remplace la carte thermostat pour vos entités `climate` (clim
 - ⚡ **Réponse immédiate** : l'écran change tout de suite, sans attendre l'appareil (idéal avec les clims pilotées par le cloud, souvent lentes à répondre).
 - 📱 **Deux tailles** : compacte (2 cartes par ligne sur mobile) ou large (roue à gauche, commandes à droite), automatiquement selon la place disponible.
 - 📏 **Vue compacte** (`layout: compact`) : sans la roue et très basse — la consigne − / + est au niveau du nom, les modes et options juste dessous ; en pleine largeur tout tient sur **une seule ligne**. S'adapte à la place disponible (options en icônes sur les cartes très étroites).
+- ⏱️ **Arrêt programmé** (option) : un chronomètre dans l'entête, on choisit 15 min à 8 h, le décompte s'affiche et le thermostat s'éteint à la fin, même navigateur fermé (minuteur et automatisation de Home Assistant créés en un clic depuis l'éditeur).
 - 🌡️ **Sonde au choix** et **graphique** : la température peut venir d'un autre capteur ; un toucher dessus ouvre l'historique (24 h par défaut, 6 h / 48 h / 7 j) avec la consigne et les périodes de chauffe / clim.
 - 🔒 **Consignes mini / maxi** : bornez la roue et les boutons (ex. 18 à 23 °C).
 - 🏷️ **Pastilles d'état** (`badges`) : jusqu'à 4 entités affichées sous le nom (fenêtre, présence, humidité…), pour n'importe quel thermostat.
@@ -46,7 +47,19 @@ HOLM Climate Card remplace la carte thermostat pour vos entités `climate` (clim
 |---|---|
 | ![Volet de choix](docs/images/choix.png) | ![Historique](docs/images/graphique.png) |
 
-### 🆕 Nouveautés de la 1.9.0
+### 🆕 Nouveautés de la 1.10.0
+
+- ⏱️ **Arrêt programmé** : un bouton chronomètre dans l'entête. On choisit une durée (15 min, 30 min, 1 h, 2 h, 4 h, 8 h), on appuie sur **Démarrer** : le décompte s'affiche sur le bouton et le thermostat **s'éteint à la fin**. Le minuteur tourne dans Home Assistant (une entité `timer`) : il continue quand le téléphone est en veille, et l'arrêt a lieu même si aucune page n'est ouverte. Dans l'éditeur, un bouton **Créer le minuteur et l'arrêt automatique** prépare tout. Voir [Arrêt programmé](#arrêt-programmé).
+- 📱 **Vue compacte sur mobile : le nom ne se coupe plus** ([#16](https://github.com/kaaribou/climate-card-holm/issues/16)) : avec le cadenas (Versatile Thermostat) et la température, le nom devenait « Par… ». Sous 560 px de large, le nom, le cadenas, le minuteur et la température ont toute la première ligne ; les modes et la consigne − / + passent en dessous, les options sur leur propre ligne.
+- 🙈 **Modes masqués** ([#16](https://github.com/kaaribou/climate-card-holm/issues/16)) : nouvelle option `hidden_modes` (aussi dans l'éditeur) pour ne plus proposer un mode inutile, par exemple **Éteint** ou **Clim**. Le mode en cours reste affiché s'il est actif.
+- ⚡ **Carte plus légère** ([#17](https://github.com/kaaribou/climate-card-holm/issues/17), merci @toxity) : elle ne se redessine plus à chaque changement d'état de la maison, seulement quand une entité qu'elle affiche change (thermostat, sonde, pastilles, minuteur, interrupteurs VTherm). Sur une tablette murale, une dizaine de fois moins de travail.
+- Le bouton **Minuteur** de Versatile Thermostat (préréglage temporaire) prend l'icône sablier, pour ne pas le confondre avec l'arrêt programmé.
+
+| Arrêt programmé (vue compacte) | Vue compacte sur mobile |
+|---|---|
+| ![Arrêt programmé](docs/images/minuteur.png) | ![Vue compacte sur mobile](docs/images/compacte-mobile.png) |
+
+### Nouveautés de la 1.9.0
 
 - 📏 **Le nom ne disparaît plus en vue compacte** ([#15](https://github.com/kaaribou/climate-card-holm/issues/15)) : sur une carte large mais pas assez pour tout aligner (vers 760 à 1000 px), le nom du thermostat était écrasé par le cadenas, la température, les modes et les options. La carte passe maintenant sur **une seule ligne** seulement à partir de 1000 px de large, avec les **modes en icônes** jusqu'à 1200 px, puis avec leurs libellés en entier (plus de « Cha… »). Voir [La vue compacte selon la largeur](#la-vue-compacte-selon-la-largeur).
 - ✨ **Animations désactivables** : nouvelle option `animations` (aussi dans l'éditeur). À `false`, plus de braises, flocons ni lueur qui respire : la carte garde ses couleurs mais ne bouge plus. Voir [Animations](#animations).
@@ -160,6 +173,9 @@ Dans un tableau de bord en sections, la carte prend par défaut une demi-largeur
 | `main_value` | Grande valeur au centre de la roue : `target` (consigne, la mesure en dessous) ou `current` (température mesurée, la consigne en dessous) | `target` |
 | `theme` | `auto` (suit le mode clair / sombre de Home Assistant), `dark` ou `light` | `auto` |
 | `hidden_presets` | Préréglages à ne plus proposer, ex. `[none]` pour masquer **Normal** | — |
+| `hidden_modes` | Modes à ne plus proposer, ex. `[off]` pour masquer **Éteint** ou `[cool]` pour masquer **Clim** | — |
+| `timer_entity` | Entité `timer` de l'[arrêt programmé](#arrêt-programmé) : affiche le bouton chronomètre | — |
+| `timer_durations` | Durées proposées par l'arrêt programmé, en minutes | `[15, 30, 60, 120, 240, 480]` |
 | `min_temp` / `max_temp` | Consigne minimum / maximum autorisée (dans les limites de l'appareil) | limites de l'appareil |
 | `temperature_sensor` | Sonde de température affichée (sinon celle de l'appareil) | — |
 | `graph_hours` | Durée du graphique à l'ouverture (heures) | `24` |
@@ -226,6 +242,48 @@ Le cadenas apparaît dans l'entête. Verrouillée, la carte reste lisible mais s
 
 Avec un VTherm dont le verrouillage est configuré, le cadenas suit **le verrou de Versatile Thermostat** (voir plus bas), même sans l'option `lock`.
 
+### Arrêt programmé
+
+Pour éteindre le thermostat après une durée choisie (« la clim encore 1 h, puis on coupe »).
+
+**Mise en place** (une fois, par un administrateur) : dans l'éditeur de la carte, tout en bas, **Créer le minuteur et l'arrêt automatique**. La carte crée :
+- un minuteur Home Assistant (*Paramètres → Appareils et services → Entrées*, « Arrêt programmé *nom* »), qui garde son décompte même après un redémarrage ;
+- une automatisation « HOLM Climate — Arrêt programmé *nom* » : quand ce minuteur arrive à 0, le thermostat s'éteint (`climate.turn_off`).
+
+Vous pouvez aussi choisir un minuteur existant dans **Minuteur d'arrêt** : si l'automatisation manque, l'éditeur et le volet proposent **Installer**.
+
+![Le minuteur dans l'éditeur](docs/images/editeur-minuteur.png)
+
+| Élément | À quoi il sert |
+|---|---|
+| **Chronomètre** dans l'entête (gris) | Aucun arrêt programmé. Un toucher ouvre le volet de choix. |
+| **Chronomètre coloré avec décompte** (« 42:01 », « 1:24:26 ») | Arrêt programmé en cours : temps restant avant l'arrêt, mis à jour chaque seconde, de la couleur du mode (orange en chauffe, bleu en clim). L'icône pulse doucement. |
+| **Chronomètre gris avec décompte et icône pause** | Arrêt programmé en pause : le temps restant est figé. |
+| **Durées** (15 min … 8 h) | Choix de la durée ; celle sélectionnée est encadrée. Réglables avec `timer_durations`. |
+| **Démarrer · Arrêt à 17:32** | Lance le décompte ; l'heure d'arrêt prévue est indiquée. |
+| **Grand décompte** et « Arrêt à … » | Dans le volet, pendant le décompte : temps restant et heure d'arrêt (ou « En pause »). |
+| **+15 min** | Ajoute un quart d'heure au temps restant (une pause reste en pause). |
+| **Pause / Reprendre** | Fige le décompte, puis le relance. |
+| **Annuler** | Arrête le décompte : le thermostat ne sera pas éteint. |
+| **Bandeau orange « L'arrêt automatique n'est pas installé »** | Le minuteur existe mais pas l'automatisation : à 0, rien ne s'éteindrait. Bouton **Installer** pour un administrateur. |
+| **Note « Le thermostat est éteint »** | Rappel quand on programme un arrêt sur un appareil déjà éteint. |
+
+![L'arrêt programmé en vue complète](docs/images/minuteur-complete.png)
+
+À ne pas confondre avec le bouton **Minuteur** (sablier) des [fonctions Versatile Thermostat](#versatile-thermostat), qui applique un préréglage pendant une durée.
+
+### Modes masqués
+
+```yaml
+type: custom:holm-climate-card
+entity: climate.bureau
+hidden_modes: [off]
+```
+
+Les modes cochés dans **Modes masqués** ne sont plus proposés (ici **Éteint** : il ne reste que Chauffe et Clim). Si le thermostat passe tout seul dans un mode masqué, il s'affiche quand même pour que l'état reste lisible.
+
+![Modes masqués](docs/images/modes-masques.png)
+
 ### La vue compacte selon la largeur
 
 ![La vue compacte selon la largeur](docs/images/largeurs.png)
@@ -234,7 +292,8 @@ Avec un VTherm dont le verrouillage est configuré, le cadenas suit **le verrou 
 - **De 1000 à 1200 px** (au milieu) : tout sur une ligne, les modes en **icônes seules** pour laisser la place au nom.
 - **Plus de 1200 px** (en bas) : tout sur une ligne, les modes avec leurs libellés en entier.
 - Le nom garde toujours au moins 240 px : il n'est jamais écrasé par les commandes.
-- Très étroit (moins de 360 px) : les options passent sur leur propre ligne et la température est masquée.
+- **Moins de 560 px** (mobile) : le nom, le cadenas, le minuteur et la température occupent toute la première ligne ; les modes et la consigne − / + passent sur la deuxième, les options sur la troisième. Le nom n'est plus coupé (#16).
+- Très étroit (moins de 360 px) : les options passent sur leur propre ligne.
 
 ### Animations
 
