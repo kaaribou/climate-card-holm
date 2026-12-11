@@ -47,7 +47,16 @@ HOLM Climate Card remplace la carte thermostat pour vos entités `climate` (clim
 |---|---|
 | ![Volet de choix](docs/images/choix.png) | ![Historique](docs/images/graphique.png) |
 
-### 🆕 Nouveautés de la 1.10.0
+### 🆕 Nouveautés de la 1.11.0
+
+- 🚫 **Masquer tous les modes** ([#20](https://github.com/kaaribou/climate-card-holm/issues/20), merci @ManceauJulien) : nouvelle option **Modes** (`show_modes: false`) pour retirer toute la rangée Éteint / Chauffe / Clim… Utile quand le mode se règle ailleurs, par exemple des vannes Netatmo qui suivent toutes le thermostat principal : on garde les modes sur sa carte et on allège celles des vannes. Voir [Masquer les modes](#masquer-les-modes).
+- 🔥 **La carte suit l'état réel du thermostat** ([#19](https://github.com/kaaribou/climate-card-holm/issues/19), merci @Th-Ar) : quand on touche un mode, la carte l'affiche tout de suite en attendant la réponse. Si le thermostat ne le prend pas (une automatisation interdit l'allumage en jour rouge, appel refusé…), la carte revient maintenant à son état réel **en 2 secondes** (au lieu de 20), et tout de suite si l'appel est refusé ou si le thermostat passe à un autre mode. Fini la chauffe affichée qui n'a pas lieu.
+
+| Avec et sans les modes | Vue compacte sans les modes |
+|---|---|
+| ![Avec et sans les modes](docs/images/sans-modes.png) | ![Vue compacte sans les modes](docs/images/sans-modes-compacte.png) |
+
+### Nouveautés de la 1.10.0
 
 - ⏱️ **Arrêt programmé** : un bouton chronomètre dans l'entête. On choisit une durée (15 min, 30 min, 1 h, 2 h, 4 h, 8 h), on appuie sur **Démarrer** : le décompte s'affiche sur le bouton et le thermostat **s'éteint à la fin**. Le minuteur tourne dans Home Assistant (une entité `timer`) : il continue quand le téléphone est en veille, et l'arrêt a lieu même si aucune page n'est ouverte. Dans l'éditeur, un bouton **Créer le minuteur et l'arrêt automatique** prépare tout. Voir [Arrêt programmé](#arrêt-programmé).
 - 📱 **Vue compacte sur mobile : le nom ne se coupe plus** ([#16](https://github.com/kaaribou/climate-card-holm/issues/16)) : avec le cadenas (Versatile Thermostat) et la température, le nom devenait « Par… ». Sous 560 px de large, le nom, le cadenas, le minuteur et la température ont toute la première ligne ; les modes et la consigne − / + passent en dessous, les options sur leur propre ligne.
@@ -174,6 +183,7 @@ Dans un tableau de bord en sections, la carte prend par défaut une demi-largeur
 | `theme` | `auto` (suit le mode clair / sombre de Home Assistant), `dark` ou `light` | `auto` |
 | `hidden_presets` | Préréglages à ne plus proposer, ex. `[none]` pour masquer **Normal** | — |
 | `hidden_modes` | Modes à ne plus proposer, ex. `[off]` pour masquer **Éteint** ou `[cool]` pour masquer **Clim** | — |
+| `show_modes` | Rangée des **modes** (Éteint, Chauffe, Clim…) ; `false` la retire entièrement, voir [Masquer les modes](#masquer-les-modes) | `true` |
 | `timer_entity` | Entité `timer` de l'[arrêt programmé](#arrêt-programmé) : affiche le bouton chronomètre | — |
 | `timer_durations` | Durées proposées par l'arrêt programmé, en minutes | `[15, 30, 60, 120, 240, 480]` |
 | `min_temp` / `max_temp` | Consigne minimum / maximum autorisée (dans les limites de l'appareil) | limites de l'appareil |
@@ -284,6 +294,18 @@ Les modes cochés dans **Modes masqués** ne sont plus proposés (ici **Éteint*
 
 ![Modes masqués](docs/images/modes-masques.png)
 
+### Masquer les modes
+
+```yaml
+type: custom:holm-climate-card
+entity: climate.vanne_chambre
+show_modes: false
+```
+
+Décochez **Modes (chauffage, arrêt…)** dans l'éditeur (ou `show_modes: false`) : la rangée des modes disparaît entièrement, mode en cours compris. La consigne, les options et l'état (« Chauffe », « Éteint »…) restent affichés. À utiliser quand le mode se règle ailleurs, par exemple sur la carte du thermostat principal pour des vannes Netatmo. Pour ne retirer qu'un ou deux modes, utilisez plutôt [Modes masqués](#modes-masqués).
+
+![Avec et sans les modes](docs/images/sans-modes.png)
+
 ### La vue compacte selon la largeur
 
 ![La vue compacte selon la largeur](docs/images/largeurs.png)
@@ -357,6 +379,7 @@ En pleine largeur, les pastilles se placent à droite du nom pour gagner de la h
 |---|---|
 | Une puce n'apparaît pas | L'appareil ne propose pas cette option à Home Assistant (ex. pas de modes de ventilation sur un radiateur). |
 | Les animations ne se lancent pas | Elles ne tournent que quand l'appareil **chauffe ou refroidit réellement** (`hvac_action`). En veille, la lueur reste apaisée. Elles sont aussi coupées si votre système demande de réduire les animations. |
+| Le mode touché revient en arrière | Le thermostat ne l'a pas pris (une automatisation l'en empêche, appareil hors ligne, appel refusé) : la carte réaffiche son état réel au bout de 2 secondes, ou tout de suite en cas d'erreur (le message s'affiche en bas de l'écran). |
 | La consigne revient en arrière | L'appareil n'a pas accepté la valeur (hors plage min / max) : la carte réaffiche la valeur réelle au bout d'une vingtaine de secondes. |
 | L'option Versatile Thermostat n'apparaît pas | L'entité n'est pas reconnue comme un VTherm (attributs `is_window_configured`, `specific_states`… absents). Vous pouvez quand même ajouter `vtherm: true` en YAML. |
 | La carte reste sur « Loading… » dans expander-card | Corrigé en 1.5.0 : mettez la carte à jour. |

@@ -49,7 +49,16 @@ HOLM Climate Card replaces the thermostat card for your `climate` entities (air 
 |---|---|
 | ![Choice panel](docs/images/choix.png) | ![History](docs/images/graphique.png) |
 
-### 🆕 What's new in 1.10.0
+### 🆕 What's new in 1.11.0
+
+- 🚫 **Hide all modes** ([#20](https://github.com/kaaribou/climate-card-holm/issues/20), thanks @ManceauJulien): new **Modes** option (`show_modes: false`) to remove the whole Off / Heat / Cool… row. Handy when the mode is set elsewhere, e.g. Netatmo valves that all follow the main thermostat: keep the modes on its card and lighten the valves' cards. See [Hiding the modes](#hiding-the-modes).
+- 🔥 **The card follows the thermostat's real state** ([#19](https://github.com/kaaribou/climate-card-holm/issues/19), thanks @Th-Ar): when you tap a mode, the card shows it right away while waiting for the answer. If the thermostat doesn't take it (an automation forbids heating on a red day, call refused…), the card now goes back to its real state **within 2 seconds** (instead of 20), and immediately if the call is refused or the thermostat switches to another mode. No more heating shown that isn't happening.
+
+| With and without modes | Compact view without modes |
+|---|---|
+| ![With and without modes](docs/images/sans-modes.png) | ![Compact view without modes](docs/images/sans-modes-compacte.png) |
+
+### What's new in 1.10.0
 
 - ⏱️ **Off timer**: a stopwatch button in the header. Pick a duration (15 min, 30 min, 1 h, 2 h, 4 h, 8 h), tap **Start**: the countdown shows on the button and the thermostat **turns off at the end**. The timer runs in Home Assistant (a `timer` entity): it keeps going while the phone sleeps, and the turn-off happens even with no page open. In the editor, a **Create the timer and the automatic turn-off** button sets everything up. See [Off timer](#off-timer).
 - 📱 **Compact view on mobile: the name is no longer cut** ([#16](https://github.com/kaaribou/climate-card-holm/issues/16)): with the lock (Versatile Thermostat) and the temperature, the name became “Par…”. Below 560 px wide, the name, lock, timer and temperature get the whole first row; modes and the − / + setpoint move below, options to their own row.
@@ -180,6 +189,7 @@ In a sections dashboard, the card takes half the width by default: **two cards p
 | `theme` | `auto` (follows Home Assistant's light / dark mode), `dark` or `light` | `auto` |
 | `hidden_presets` | Presets not to offer, e.g. `[none]` to hide **Normal** | — |
 | `hidden_modes` | Modes not to offer, e.g. `[off]` to hide **Off** or `[cool]` to hide **Cool** | — |
+| `show_modes` | The **modes** row (Off, Heat, Cool…); `false` removes it entirely, see [Hiding the modes](#hiding-the-modes) | `true` |
 | `timer_entity` | `timer` entity of the [off timer](#off-timer): shows the stopwatch button | — |
 | `timer_durations` | Durations offered by the off timer, in minutes | `[15, 30, 60, 120, 240, 480]` |
 | `min_temp` / `max_temp` | Minimum / maximum allowed setpoint (within the device's limits) | device limits |
@@ -290,6 +300,18 @@ Modes ticked in **Hidden modes** are no longer offered (here **Off**: only Heat 
 
 ![Hidden modes](docs/images/modes-masques.png)
 
+### Hiding the modes
+
+```yaml
+type: custom:holm-climate-card
+entity: climate.bedroom_valve
+show_modes: false
+```
+
+Untick **Modes (heat, off…)** in the editor (or `show_modes: false`): the modes row disappears entirely, current mode included. The setpoint, options and state ("Heating", "Off"…) stay. Use it when the mode is set elsewhere, e.g. on the main thermostat's card for Netatmo valves. To remove just one or two modes, use [Hidden modes](#hidden-modes) instead.
+
+![With and without modes](docs/images/sans-modes.png)
+
 ### Compact view by width
 
 ![Compact view by width](docs/images/largeurs.png)
@@ -363,6 +385,7 @@ At full width, the badges sit to the right of the name to save height. Only the 
 |---|---|
 | A chip doesn't show | The device doesn't offer that option to Home Assistant (e.g. no fan modes on a heater). |
 | Animations don't start | They only run when the device **is actually heating or cooling** (`hvac_action`). On standby, the glow stays calm. They are also turned off if your system asks to reduce motion. |
+| The tapped mode jumps back | The thermostat didn't take it (an automation prevents it, device offline, call refused): the card shows its real state again after 2 seconds, or right away on an error (the message shows at the bottom of the screen). |
 | The setpoint jumps back | The device didn't accept the value (outside the min / max range): the card shows the real value again after about twenty seconds. |
 | The Versatile Thermostat option doesn't show | The entity isn't recognised as a VTherm (`is_window_configured`, `specific_states`… attributes missing). You can still add `vtherm: true` in YAML. |
 | The card stays on “Loading…” in expander-card | Fixed in 1.5.0: update the card. |

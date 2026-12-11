@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.0
+- **Masquer les modes** ([#20](https://github.com/kaaribou/climate-card-holm/issues/20)) : option `show_modes` (« Modes (chauffage, arrêt…) » dans l'éditeur, avec Ventilation / Préréglage / Oscillation). À `false`, la rangée des modes est retirée entièrement, mode en cours compris (contrairement à `hidden_modes`).
+- **Affichage optimiste du mode** ([#19](https://github.com/kaaribou/climate-card-holm/issues/19)) : la valeur affichée avant la réponse du thermostat est abandonnée tout de suite si l'appel de service échoue (message d'erreur affiché) ou si le thermostat passe à une valeur autre que celle de départ ; 2 s après la fin du service si le thermostat ne l'a pas prise ; et au plus après 10 s (au lieu de 20).
+- Traductions dans les 8 langues.
+
 ## 1.10.0
 - **Arrêt programmé** : option `timer_entity` (entité `timer`) et `timer_durations` (minutes, `[15, 30, 60, 120, 240, 480]` par défaut). Bouton chronomètre dans l'entête avec décompte à la seconde (couleur du mode ; gris et icône pause en pause) ; volet : durées, **Démarrer** avec l'heure d'arrêt, puis grand décompte, **+15 min**, **Pause / Reprendre**, **Annuler**. Le décompte tourne dans Home Assistant (`timer.start` / `pause` / `cancel`). À 0, une automatisation (`holm_climate_off_<minuteur>_<thermostat>`, déclencheur `timer.finished`) appelle `climate.turn_off`. Éditeur : bouton **Créer le minuteur et l'arrêt automatique** (administrateurs : `timer/create` avec `restore`, puis l'automatisation) ; bandeau et bouton **Installer** si l'automatisation manque.
 - **Vue compacte sous 560 px** ([#16](https://github.com/kaaribou/climate-card-holm/issues/16)) : l'entête (nom, cadenas, minuteur, température) prend toute la première ligne ; modes et consigne en deuxième ligne, options en troisième. La température n'est plus masquée sous 360 px.

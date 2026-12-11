@@ -20,7 +20,7 @@
  * - Pastilles d'état configurables (badges) pour n'importe quel thermostat
  */
 (() => {
-  const VERSION = "1.10.0";
+  const VERSION = "1.11.0";
   // Échappement HTML de toute valeur venant d'une entité, de ses attributs ou de la configuration avant insertion dans un gabarit.
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
   // ---------- textes (fr = comportement d'origine, langue choisie d'après Home Assistant) ----------
@@ -92,7 +92,7 @@
       e_lock: "Verrouiller les commandes (anti-erreur au défilement)", e_lock_delay: "Durée du déverrouillage", e_animations: "Animations (braises, flocons, lueur)",
       w_off_sub: "Le thermostat est à l'arrêt.", w_ok_sub: "Le thermostat suit sa consigne normalement.",
       tp_left: "<b>{0}</b> encore {1}", tp_then: " · puis {0}", tp_cancel: "Annuler", tp_for: "Pendant",
-      e_entity: "Entité climate", e_name: "Nom affiché", e_icon: "Icône (appareil éteint)", e_show_fan: "Ventilation", e_show_preset: "Préréglage (boost…)",
+      e_entity: "Entité climate", e_name: "Nom affiché", e_icon: "Icône (appareil éteint)", e_show_modes: "Modes (chauffage, arrêt…)", e_show_fan: "Ventilation", e_show_preset: "Préréglage (boost…)",
       e_show_swing: "Oscillation", e_layout: "Présentation", e_min_temp: "Consigne minimum", e_max_temp: "Consigne maximum",
       e_temperature_sensor: "Sonde de température (sinon celle de l'appareil)", e_graph_hours: "Durée du graphique par défaut",
       e_badges: "Pastilles d'état (jusqu'à 4 entités : fenêtre, présence, humidité…)",
@@ -174,7 +174,7 @@
       e_lock: "Bedienung sperren (Schutz vor versehentlichem Verstellen beim Scrollen)", e_lock_delay: "Dauer der Entsperrung", e_animations: "Animationen (Glut, Schneeflocken, Leuchten)",
       w_off_sub: "Der Thermostat ist ausgeschaltet.", w_ok_sub: "Der Thermostat folgt normal seinem Sollwert.",
       tp_left: "<b>{0}</b> noch {1}", tp_then: " · danach {0}", tp_cancel: "Abbrechen", tp_for: "Dauer",
-      e_entity: "Klima-Entität", e_name: "Angezeigter Name", e_icon: "Symbol (Gerät aus)", e_show_fan: "Lüfter", e_show_preset: "Voreinstellung (Boost…)",
+      e_entity: "Klima-Entität", e_name: "Angezeigter Name", e_icon: "Symbol (Gerät aus)", e_show_modes: "Modi (Heizen, Aus…)", e_show_fan: "Lüfter", e_show_preset: "Voreinstellung (Boost…)",
       e_show_swing: "Schwenken", e_layout: "Darstellung", e_min_temp: "Minimaler Sollwert", e_max_temp: "Maximaler Sollwert",
       e_temperature_sensor: "Temperatursensor (sonst der des Geräts)", e_graph_hours: "Standarddauer des Diagramms",
       e_badges: "Status-Badges (bis zu 4 Entitäten: Fenster, Anwesenheit, Luftfeuchte…)",
@@ -256,7 +256,7 @@
       e_lock: "Lock the controls (prevents accidental changes while scrolling)", e_lock_delay: "Unlock duration", e_animations: "Animations (embers, snowflakes, glow)",
       w_off_sub: "The thermostat is off.", w_ok_sub: "The thermostat is following its setpoint normally.",
       tp_left: "<b>{0}</b> {1} left", tp_then: " · then {0}", tp_cancel: "Cancel", tp_for: "Duration",
-      e_entity: "Climate entity", e_name: "Display name", e_icon: "Icon (device off)", e_show_fan: "Fan", e_show_preset: "Preset (boost…)",
+      e_entity: "Climate entity", e_name: "Display name", e_icon: "Icon (device off)", e_show_modes: "Modes (heat, off…)", e_show_fan: "Fan", e_show_preset: "Preset (boost…)",
       e_show_swing: "Swing", e_layout: "Layout", e_min_temp: "Minimum setpoint", e_max_temp: "Maximum setpoint",
       e_temperature_sensor: "Temperature sensor (otherwise the device's own)", e_graph_hours: "Default graph duration",
       e_badges: "Status badges (up to 4 entities: window, presence, humidity…)",
@@ -437,7 +437,7 @@
       e_entity: "Entidad climate",
       e_name: "Nombre mostrado",
       e_icon: "Icono (aparato apagado)",
-      e_show_fan: "Ventilación",
+      e_show_modes: "Modos (calor, apagado…)", e_show_fan: "Ventilación",
       e_show_preset: "Preajuste (boost…)",
       e_show_swing: "Oscilación",
       e_layout: "Presentación",
@@ -644,7 +644,7 @@
       e_entity: "Entità climate",
       e_name: "Nome visualizzato",
       e_icon: "Icona (dispositivo spento)",
-      e_show_fan: "Ventilazione",
+      e_show_modes: "Modalità (caldo, spento…)", e_show_fan: "Ventilazione",
       e_show_preset: "Preset (boost…)",
       e_show_swing: "Oscillazione",
       e_layout: "Presentazione",
@@ -851,7 +851,7 @@
       e_entity: "Climate-entiteit",
       e_name: "Weergavenaam",
       e_icon: "Pictogram (apparaat uit)",
-      e_show_fan: "Ventilatie",
+      e_show_modes: "Modi (verwarmen, uit…)", e_show_fan: "Ventilatie",
       e_show_preset: "Voorinstelling (boost…)",
       e_show_swing: "Zwenken",
       e_layout: "Weergave",
@@ -1058,7 +1058,7 @@
       e_entity: "Entidade climate",
       e_name: "Nome apresentado",
       e_icon: "Ícone (aparelho desligado)",
-      e_show_fan: "Ventilação",
+      e_show_modes: "Modos (aquecer, desligado…)", e_show_fan: "Ventilação",
       e_show_preset: "Predefinição (boost…)",
       e_show_swing: "Oscilação",
       e_layout: "Apresentação",
@@ -1265,7 +1265,7 @@
       e_entity: "Encja climate",
       e_name: "Wyświetlana nazwa",
       e_icon: "Ikona (urządzenie wyłączone)",
-      e_show_fan: "Wentylacja",
+      e_show_modes: "Tryby (grzanie, wył.…)", e_show_fan: "Wentylacja",
       e_show_preset: "Ustawienie (boost…)",
       e_show_swing: "Wahanie",
       e_layout: "Układ",
@@ -1456,7 +1456,7 @@
   const SWEEP = 270;
   const C = 100;
   const R = 82;
-  const OPTIMISTIC_TTL = 20000;
+  const OPTIMISTIC_TTL = 10000;   // au plus : sans réponse du thermostat, on revient à son état réel (#19)
   const N_PARTICLES = 14;
 
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -1557,12 +1557,16 @@
       if (!so) return;
       const now = Date.now();
       for (const k of Object.keys(this._opt)) {
-        const cur = k === "state" ? so.state : so.attributes[k];
-        if (cur === this._opt[k].v || now - this._opt[k].ts > OPTIMISTIC_TTL) delete this._opt[k];
+        const o = this._opt[k], cur = k === "state" ? so.state : so.attributes[k];
+        if (cur === o.v || now - o.ts > OPTIMISTIC_TTL) { delete this._opt[k]; continue; }
+        // le thermostat est passé à une autre valeur que celle demandée (une automatisation l'a remis sur Arrêt…) :
+        // on affiche tout de suite son état réel au lieu d'une chauffe qui n'a pas lieu (#19)
+        if (cur !== o.was) delete this._opt[k];
       }
     }
     _set(k, v) {
-      this._opt[k] = { v, ts: Date.now() };
+      const so = this._so;
+      this._opt[k] = { v, ts: Date.now(), was: so ? (k === "state" ? so.state : so.attributes[k]) : undefined };
     }
     _val(k) {
       if (this._opt[k]) return this._opt[k].v;
@@ -1570,7 +1574,23 @@
       return k === "state" ? this._so.state : this._so.attributes[k];
     }
     _call(service, data) {
-      if (this._hass) this._hass.callService("climate", service, { entity_id: this._config.entity, ...data });
+      if (!this._hass) return;
+      const keys = Object.keys(data || {}).map((k) => (k === "hvac_mode" ? "state" : k)), sent = keys.map((k) => this._opt[k]);
+      Promise.resolve(this._hass.callService("climate", service, { entity_id: this._config.entity, ...data })).then(() => {
+        // service exécuté : le thermostat a eu le temps de prendre la valeur. Toujours rien 2 s plus tard ?
+        // il l'a ignorée (automatisation qui interdit l'allumage…) : on revient à son état réel (#19)
+        setTimeout(() => {
+          let changed = false;
+          keys.forEach((k, i) => { if (sent[i] && this._opt[k] === sent[i]) { delete this._opt[k]; changed = true; } });
+          if (changed && !this._drag) this._render();
+        }, 2000);
+      }).catch((e) => {
+        // appel refusé : on n'affiche pas un réglage qui n'a pas été pris (#19)
+        Object.keys(data || {}).forEach((k) => delete this._opt[k === "hvac_mode" ? "state" : k === "temperature" ? "_none" : k]);
+        this._pendingT = null;
+        this.dispatchEvent(new CustomEvent("hass-notification", { detail: { message: (e && e.message) || String(e) }, bubbles: true, composed: true }));
+        this._render();
+      });
     }
 
     // ---------- DOM ----------
@@ -2206,6 +2226,11 @@
 
     _renderModes(mode, modes) {
       const box = this.$("modes");
+      // boutons de mode masqués en entier (#20) : thermostats pilotés ailleurs (vannes Netatmo d'une même maison…)
+      const show = this._config.show_modes !== false;
+      box.style.display = show ? "" : "none";
+      box.classList.toggle("nomodes", !show);
+      if (!show) { box._key = null; box.innerHTML = ""; box.dataset.n = 0; return; }
       // modes masqués (#16) : plus proposés, mais celui en cours reste affiché
       const hidden = Array.isArray(this._config.hidden_modes) ? this._config.hidden_modes : [];
       const list = PRIMARY_MODES.filter((m) => (m === "off" || modes.includes(m)) && !hidden.includes(m));
@@ -3015,6 +3040,7 @@
           { name: "graph_hours", selector: { number: { min: 1, max: 168, step: 1, mode: "box", unit_of_measurement: "h" } } },
           {
             type: "grid", name: "", schema: [
+              { name: "show_modes", selector: { boolean: {} } },
               { name: "show_fan", selector: { boolean: {} } },
               { name: "show_preset", selector: { boolean: {} } },
               { name: "show_swing", selector: { boolean: {} } },
@@ -3088,7 +3114,7 @@
         this._form.schema = isVt ? [...base, { name: "vtherm", selector: { boolean: {} } }, ...(vtOn ? vtExtra : []), ...timerField] : [...base, ...timerField];
       }
       this._form.hass = this._hass;
-      this._form.data = { show_fan: true, show_preset: true, show_swing: true, layout: "full", main_value: "target", theme: "auto", graph_hours: 24, animations: true, lock_delay: 30, vtherm_info: ["heat", "power", "ext", "bar"], ...this._config };
+      this._form.data = { show_modes: true, show_fan: true, show_preset: true, show_swing: true, layout: "full", main_value: "target", theme: "auto", graph_hours: 24, animations: true, lock_delay: 30, vtherm_info: ["heat", "power", "ext", "bar"], ...this._config };
     }
   }
 
