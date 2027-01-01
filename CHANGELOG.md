@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.12.0
+- **Bouton Marche / Arrêt** ([#21](https://github.com/kaaribou/climate-card-holm/issues/21)) : option `power_button`, un bouton rond dans l'entête (sur la même ligne en vue compacte), allumé à la couleur du mode quand le thermostat est en marche. Trois actions au choix (`power_mode`) :
+  - `hvac` (par défaut) : mode Arrêt, puis retour au dernier mode utilisé ;
+  - `setpoint` : installations multizones à centrale commune (gainables Aldes T.One…) : à l'arrêt, la consigne est mémorisée puis remplacée par la consigne d'arrêt (`off_setpoint`, 0 °C par défaut) ; à la mise en marche, la consigne mémorisée est remise. Mémoire dans une entrée `input_number` (`memory_entity`, partagée entre appareils, créée en un clic depuis l'éditeur), sinon dans le navigateur, sinon `default_setpoint` ;
+  - `actions` : deux actions Home Assistant libres (`power_off_action`, `power_on_action`).
+- **État « éteint » personnalisé** : `off_entity` / `off_attribute` / `off_value` (ex. attribut `temperature` à `0`). La pièce éteinte s'affiche comme un thermostat à l'arrêt (icône, « Éteint », pas d'animation) avec la dernière consigne mémorisée grisée ; − / + et la roue sont désactivés.
+- **Plages de consigne selon une centrale** : `range_entity` (entité `climate` de la centrale) avec `heat_min` / `heat_max` et `cool_min` / `cool_max`, appliquées selon son mode (chauffage ou clim) ; `step` impose le pas de réglage.
+- Éditeur : sections repliables « Marche / Arrêt » et « Plages de consigne selon une centrale ». Traductions dans les 8 langues. Sans ces options, rien ne change.
+
 ## 1.11.0
 - **Masquer les modes** ([#20](https://github.com/kaaribou/climate-card-holm/issues/20)) : option `show_modes` (« Modes (chauffage, arrêt…) » dans l'éditeur, avec Ventilation / Préréglage / Oscillation). À `false`, la rangée des modes est retirée entièrement, mode en cours compris (contrairement à `hidden_modes`).
 - **Affichage optimiste du mode** ([#19](https://github.com/kaaribou/climate-card-holm/issues/19)) : la valeur affichée avant la réponse du thermostat est abandonnée tout de suite si l'appel de service échoue (message d'erreur affiché) ou si le thermostat passe à une valeur autre que celle de départ ; 2 s après la fin du service si le thermostat ne l'a pas prise ; et au plus après 10 s (au lieu de 20).

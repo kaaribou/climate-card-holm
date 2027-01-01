@@ -49,7 +49,13 @@ HOLM Climate Card replaces the thermostat card for your `climate` entities (air 
 |---|---|
 | ![Choice panel](docs/images/choix.png) | ![History](docs/images/graphique.png) |
 
-### 🆕 What's new in 1.11.0
+### 🆕 What's new in 1.12.0
+
+- ⏻ **On/Off button and multi-zone systems** ([#21](https://github.com/kaaribou/climate-card-holm/issues/21), thanks @kurtenweb): a round button in the header to turn the thermostat off or back on, even in the compact view without the modes. For ducted systems with a shared central unit (Aldes T.One…), it can turn a room off by sending a 0 °C setpoint, then restore the stored setpoint; a room that is off keeps the “Off” look with its last setpoint greyed out. Setpoint ranges can follow the central unit's mode (heat 16-24 °C, cool 22-31 °C…). See [Multi-zone systems](#multi-zone-systems-shared-central-unit).
+
+![Multi-zone system](docs/images/multizone-en.png)
+
+### What's new in 1.11.0
 
 - 🚫 **Hide all modes** ([#20](https://github.com/kaaribou/climate-card-holm/issues/20), thanks @ManceauJulien): new **Modes** option (`show_modes: false`) to remove the whole Off / Heat / Cool… row. Handy when the mode is set elsewhere, e.g. Netatmo valves that all follow the main thermostat: keep the modes on its card and lighten the valves' cards. See [Hiding the modes](#hiding-the-modes).
 - 🔥 **The card follows the thermostat's real state** ([#19](https://github.com/kaaribou/climate-card-holm/issues/19), thanks @Th-Ar): when you tap a mode, the card shows it right away while waiting for the answer. If the thermostat doesn't take it (an automation forbids heating on a red day, call refused…), the card now goes back to its real state **within 2 seconds** (instead of 20), and immediately if the call is refused or the thermostat switches to another mode. No more heating shown that isn't happening.
@@ -204,6 +210,14 @@ In a sections dashboard, the card takes half the width by default: **two cards p
 | `vtherm_inhibition_bypass` | Inhibition bypass switch (provided by your inhibition plugin) | — |
 | `vtherm_auto_start_stop` | The VTherm's “Enable auto start/stop” switch | found automatically |
 | `vtherm_auto_start_stop_mode` | The VTherm's auto-start/stop “stop mode” select (`select.…_auto_start_stop_…`) | found automatically |
+| `power_button` | **On/Off** button in the header, see [Multi-zone systems](#multi-zone-systems-shared-central-unit) | `false` |
+| `power_mode` | Button action: `hvac` (Off mode), `setpoint` (off setpoint, then the stored setpoint) or `actions` | `hvac` |
+| `off_setpoint` / `default_setpoint` / `memory_entity` | `setpoint` mode: off setpoint, setpoint when turning on if nothing is stored, `input_number` memory helper | `0` / — / — |
+| `power_off_action` / `power_on_action` | `actions` mode: Home Assistant actions when turning off / on | — |
+| `off_entity` / `off_attribute` / `off_value` | Custom “off” state: entity (empty = this thermostat), attribute (empty = state), value | Off mode |
+| `range_entity` | Central unit (`climate`) whose mode picks the setpoint range | — |
+| `heat_min` / `heat_max` / `cool_min` / `cool_max` | Setpoint ranges when the central unit heats / cools | — |
+| `step` | Setpoint step | the device's |
 
 ```yaml
 type: custom:holm-climate-card
@@ -311,6 +325,52 @@ show_modes: false
 Untick **Modes (heat, off…)** in the editor (or `show_modes: false`): the modes row disappears entirely, current mode included. The setpoint, options and state ("Heating", "Off"…) stay. Use it when the mode is set elsewhere, e.g. on the main thermostat's card for Netatmo valves. To remove just one or two modes, use [Hidden modes](#hidden-modes) instead.
 
 ![With and without modes](docs/images/sans-modes.png)
+
+### Multi-zone systems (shared central unit)
+
+Some ducted systems (Aldes T.One…) have a **central unit** that sets the mode for the whole house (off, heat or cool), and one thermostat per room that only sets the temperature. A room is turned off by setting its setpoint to 0 °C, while its entity stays in “Heat” mode. Everything is set in the editor, **On / Off** and **Setpoint ranges from a central unit** sections:
+
+```yaml
+type: custom:holm-climate-card
+entity: climate.bedroom
+layout: compact
+show_modes: false
+power_button: true
+power_mode: setpoint            # off = off setpoint, on = stored setpoint
+off_setpoint: 0
+memory_entity: input_number.bedroom_setpoint
+range_entity: climate.central_unit  # ranges from the central unit's mode
+heat_min: 16
+heat_max: 24
+cool_min: 22
+cool_max: 31
+step: 1
+```
+
+![Multi-zone system: one room off, one heating](docs/images/multizone-en.png)
+
+| Element | What it means |
+|---|---|
+| **On/Off button** (round, on the right) | Lit in the mode's colour when the room is on, grey when it is off. A tap turns the room off or back on, depending on the chosen action. |
+| **Room off** (Parents) | Off icon, “Off” state, no animation: same look as a thermostat that is off, even though its entity stayed in Heat mode. |
+| **Greyed setpoint** (21°) | The last stored setpoint, restored when turning back on (not the 0 °C off setpoint). − / + and the dial are disabled while the room is off. |
+| **Room temperature** | Always shown; a tap opens the history. |
+
+**Button action** (`power_mode`):
+
+| Value | Off | On |
+|---|---|---|
+| `hvac` (default) | Off mode | last mode used (Heat otherwise) |
+| `setpoint` | stores the setpoint, then sends `off_setpoint` (0 °C by default) | restores the stored setpoint |
+| `actions` | `power_off_action` (script, service…) | `power_on_action` |
+
+**Setpoint memory** (`memory_entity`): one `input_number` helper per thermostat, shared by all your devices (turn off from the PC, back on from the phone). The editor's **Create the setpoint memory** button creates and fills it (administrators). Without a helper, the card keeps the setpoint in the browser, then uses **Setpoint when turning on if nothing is stored** (`default_setpoint`).
+
+**“Off” state**: in `setpoint` mode, the room is off when its setpoint equals the off setpoint. For another rule, set `off_entity` (empty = this thermostat), `off_attribute` (empty = the state) and `off_value`.
+
+**Ranges from the central unit**: when the central unit (`range_entity`) is **heating**, setpoints go from `heat_min` to `heat_max`; when **cooling**, from `cool_min` to `cool_max`; otherwise, the usual limits. All cards linked to the same central unit switch ranges together when the season changes.
+
+> As far as we know, Versatile Thermostat doesn't handle turning a room off with a 0 °C setpoint, nor limits that depend on another entity: these card options take care of it.
 
 ### Compact view by width
 

@@ -47,7 +47,13 @@ HOLM Climate Card remplace la carte thermostat pour vos entités `climate` (clim
 |---|---|
 | ![Volet de choix](docs/images/choix.png) | ![Historique](docs/images/graphique.png) |
 
-### 🆕 Nouveautés de la 1.11.0
+### 🆕 Nouveautés de la 1.12.0
+
+- ⏻ **Bouton Marche / Arrêt et installations multizones** ([#21](https://github.com/kaaribou/climate-card-holm/issues/21), merci @kurtenweb) : un bouton rond dans l'entête pour éteindre ou rallumer le thermostat, même en vue compacte sans les modes. Pour les gainables à centrale commune (Aldes T.One…), il peut éteindre une pièce en envoyant une consigne de 0 °C puis remettre la consigne mémorisée ; la pièce éteinte garde le rendu « Éteint » avec la dernière consigne grisée. Les plages de consigne peuvent suivre le mode de la centrale (chauffage 16-24 °C, clim 22-31 °C…). Voir [Installations multizones](#installations-multizones-centrale-commune).
+
+![Installation multizone](docs/images/multizone.png)
+
+### Nouveautés de la 1.11.0
 
 - 🚫 **Masquer tous les modes** ([#20](https://github.com/kaaribou/climate-card-holm/issues/20), merci @ManceauJulien) : nouvelle option **Modes** (`show_modes: false`) pour retirer toute la rangée Éteint / Chauffe / Clim… Utile quand le mode se règle ailleurs, par exemple des vannes Netatmo qui suivent toutes le thermostat principal : on garde les modes sur sa carte et on allège celles des vannes. Voir [Masquer les modes](#masquer-les-modes).
 - 🔥 **La carte suit l'état réel du thermostat** ([#19](https://github.com/kaaribou/climate-card-holm/issues/19), merci @Th-Ar) : quand on touche un mode, la carte l'affiche tout de suite en attendant la réponse. Si le thermostat ne le prend pas (une automatisation interdit l'allumage en jour rouge, appel refusé…), la carte revient maintenant à son état réel **en 2 secondes** (au lieu de 20), et tout de suite si l'appel est refusé ou si le thermostat passe à un autre mode. Fini la chauffe affichée qui n'a pas lieu.
@@ -198,6 +204,14 @@ Dans un tableau de bord en sections, la carte prend par défaut une demi-largeur
 | `vtherm_inhibition_bypass` | Interrupteur de bypass de l'inhibition (fourni par votre plugin d'inhibition) | — |
 | `vtherm_auto_start_stop` | Interrupteur « Enable auto start/stop » du VTherm | trouvé automatiquement |
 | `vtherm_auto_start_stop_mode` | Liste « mode à l'arrêt » de l'auto-start/stop du VTherm (`select.…_auto_start_stop_…`) | trouvée automatiquement |
+| `power_button` | Bouton **Marche / Arrêt** dans l'entête, voir [Installations multizones](#installations-multizones-centrale-commune) | `false` |
+| `power_mode` | Action du bouton : `hvac` (mode Arrêt), `setpoint` (consigne d'arrêt puis consigne mémorisée) ou `actions` | `hvac` |
+| `off_setpoint` / `default_setpoint` / `memory_entity` | Mode `setpoint` : consigne d'arrêt, consigne au rallumage si rien n'est mémorisé, entrée `input_number` de mémoire | `0` / — / — |
+| `power_off_action` / `power_on_action` | Mode `actions` : actions Home Assistant à l'arrêt / à la mise en marche | — |
+| `off_entity` / `off_attribute` / `off_value` | État « éteint » personnalisé : entité (vide = ce thermostat), attribut (vide = état), valeur | mode Arrêt |
+| `range_entity` | Centrale (`climate`) dont le mode choisit la plage de consigne | — |
+| `heat_min` / `heat_max` / `cool_min` / `cool_max` | Plages de consigne quand la centrale chauffe / climatise | — |
+| `step` | Pas de réglage de la consigne | celui de l'appareil |
 
 ```yaml
 type: custom:holm-climate-card
@@ -305,6 +319,52 @@ show_modes: false
 Décochez **Modes (chauffage, arrêt…)** dans l'éditeur (ou `show_modes: false`) : la rangée des modes disparaît entièrement, mode en cours compris. La consigne, les options et l'état (« Chauffe », « Éteint »…) restent affichés. À utiliser quand le mode se règle ailleurs, par exemple sur la carte du thermostat principal pour des vannes Netatmo. Pour ne retirer qu'un ou deux modes, utilisez plutôt [Modes masqués](#modes-masqués).
 
 ![Avec et sans les modes](docs/images/sans-modes.png)
+
+### Installations multizones (centrale commune)
+
+Certaines installations gainables (Aldes T.One…) ont une **centrale** qui décide du mode pour toute la maison (arrêt, chauffage ou clim), et un thermostat par pièce qui ne règle que la température. Une pièce s'éteint en mettant sa consigne à 0 °C, alors que son entité reste en mode « Chauffage ». Tout se règle dans l'éditeur, sections **Marche / Arrêt** et **Plages de consigne selon une centrale** :
+
+```yaml
+type: custom:holm-climate-card
+entity: climate.parents
+layout: compact
+show_modes: false
+power_button: true
+power_mode: setpoint            # arrêt = consigne d'arrêt, marche = consigne mémorisée
+off_setpoint: 0
+memory_entity: input_number.consigne_parents
+range_entity: climate.centrale  # plages selon le mode de la centrale
+heat_min: 16
+heat_max: 24
+cool_min: 22
+cool_max: 31
+step: 1
+```
+
+![Installation multizone : une pièce éteinte, une qui chauffe](docs/images/multizone.png)
+
+| Élément | Ce qu'il indique |
+|---|---|
+| **Bouton Marche / Arrêt** (rond, à droite) | Allumé à la couleur du mode quand la pièce est en marche, gris quand elle est éteinte. Un toucher éteint ou rallume la pièce, selon l'action choisie. |
+| **Pièce éteinte** (Parents) | Icône d'arrêt, état « Éteint », pas d'animation : même rendu qu'un thermostat à l'arrêt, même si son entité est restée en mode Chauffage. |
+| **Consigne grisée** (21°) | La dernière consigne mémorisée, qui sera remise au rallumage (et non la consigne d'arrêt 0 °C). − / + et la roue sont désactivés tant que la pièce est éteinte. |
+| **Température de la pièce** | Toujours affichée ; un toucher ouvre l'historique. |
+
+**Action du bouton** (`power_mode`) :
+
+| Valeur | Arrêt | Mise en marche |
+|---|---|---|
+| `hvac` (par défaut) | mode Arrêt | dernier mode utilisé (Chauffage sinon) |
+| `setpoint` | mémorise la consigne, puis envoie `off_setpoint` (0 °C par défaut) | remet la consigne mémorisée |
+| `actions` | `power_off_action` (script, service…) | `power_on_action` |
+
+**Mémoire de la consigne** (`memory_entity`) : une entrée `input_number` par thermostat, partagée entre tous vos appareils (on éteint depuis le PC, on rallume depuis le téléphone). Le bouton **Créer la mémoire de consigne** de l'éditeur la crée et la renseigne (administrateurs). Sans entrée, la carte garde la consigne dans le navigateur, puis utilise **Consigne au rallumage si rien n'est mémorisé** (`default_setpoint`).
+
+**État « éteint »** : en mode `setpoint`, la pièce est éteinte quand sa consigne vaut la consigne d'arrêt. Pour un autre critère, renseignez `off_entity` (vide = ce thermostat), `off_attribute` (vide = l'état) et `off_value`.
+
+**Plages selon la centrale** : quand la centrale (`range_entity`) est en **chauffage**, les consignes vont de `heat_min` à `heat_max` ; en **clim**, de `cool_min` à `cool_max` ; sinon, les limites habituelles. Toutes les cartes rattachées à la même centrale changent de plage ensemble au changement de saison.
+
+> Versatile Thermostat ne gère pas, à notre connaissance, l'extinction d'une pièce par une consigne à 0 °C ni des limites qui dépendent d'une autre entité : ces options de la carte s'en chargent.
 
 ### La vue compacte selon la largeur
 

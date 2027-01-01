@@ -20,7 +20,7 @@
  * - Pastilles d'état configurables (badges) pour n'importe quel thermostat
  */
 (() => {
-  const VERSION = "1.11.0";
+  const VERSION = "1.12.0";
   // Échappement HTML de toute valeur venant d'une entité, de ses attributs ou de la configuration avant insertion dans un gabarit.
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
   // ---------- textes (fr = comportement d'origine, langue choisie d'après Home Assistant) ----------
@@ -101,6 +101,7 @@
       e_layout_full: "Complète (avec la roue)", e_layout_compact: "Compacte (en largeur, sans la roue)",
       e_theme: "Thème", e_theme_auto: "Automatique (comme Home Assistant)", e_theme_dark: "Sombre", e_theme_light: "Clair", e_hidden_presets: "Préréglages masqués",
       tmr: "Arrêt programmé", tmr_in: "Éteindre dans", tmr_start: "Démarrer", tmr_at: "Arrêt à {0}", tmr_paused: "En pause", tmr_pause: "Pause", tmr_resume: "Reprendre", tmr_cancel: "Annuler", tmr_off_note: "Le thermostat est éteint : le minuteur l'éteindra quand même à la fin.", tmr_noauto: "L'arrêt automatique n'est pas installé : à 0, rien ne s'éteindra.", tmr_install: "Installer", tmr_admin: "Un administrateur doit ouvrir ce menu une fois pour l'installer.", tmr_err: "Installation impossible : {0}", e_timer_entity: "Minuteur d'arrêt (entité timer)", e_timer_create: "Créer le minuteur et l'arrêt automatique", e_timer_ok: "Arrêt automatique installé ✓", e_timer_help: "Option : un bouton chronomètre sur la carte pour éteindre le thermostat après une durée choisie, avec le décompte.", e_hidden_modes: "Modes masqués",
+      e_sec_power: "Marche / Arrêt", e_power_button: "Bouton Marche / Arrêt sur la carte", e_power_mode: "Action du bouton", pm_hvac: "Mode Arrêt du thermostat (par défaut)", pm_setpoint: "Consigne d'arrêt (ex. 0 °C, installations multizones)", pm_actions: "Actions personnalisées", e_off_setpoint: "Consigne d'arrêt", e_memory_entity: "Mémoire de la consigne (input_number)", e_default_setpoint: "Consigne au rallumage si rien n'est mémorisé", e_power_off_action: "Action à l'arrêt", e_power_on_action: "Action à la mise en marche", e_off_entity: "État « éteint » : entité (vide = ce thermostat)", e_off_attribute: "État « éteint » : attribut (vide = état)", e_off_value: "État « éteint » : valeur", e_off_help: "Vide : éteint quand le mode est Arrêt (ou, en mode consigne d'arrêt, quand la consigne vaut la consigne d'arrêt).", e_sec_range: "Plages de consigne selon une centrale", e_range_entity: "Centrale (climate) qui donne le mode", e_heat_min: "Chauffage : consigne mini", e_heat_max: "Chauffage : consigne maxi", e_cool_min: "Clim : consigne mini", e_cool_max: "Clim : consigne maxi", e_step: "Pas de réglage", e_mem_create: "Créer la mémoire de consigne", e_mem_ok: "Mémoire de consigne créée ✓", e_mem_help: "La consigne est mémorisée à l'arrêt et remise au rallumage, depuis n'importe quel appareil.", pw_on: "Allumer", pw_off: "Éteindre",
       e_info_heat: "Taux de chauffe (%)", e_info_power: "Puissance moyenne (W)", e_info_ext: "Température extérieure", e_info_bar: "Barre de chauffe",
       g_temp: "Température", g_sensor: " · sonde", g_loading: "Chargement…", g_error: "Historique indisponible : {0}", g_nodata: "Aucune donnée de température sur cette période.",
       g_current: "Actuelle", g_min: "Min", g_max: "Max", g_avg: "Moyenne", g_heat: "Chauffe", g_cool: "Clim", g_setpoint: "consigne {0}°",
@@ -183,6 +184,7 @@
       e_layout_full: "Vollständig (mit Drehregler)", e_layout_compact: "Kompakt (breit, ohne Drehregler)",
       e_theme: "Design", e_theme_auto: "Automatisch (wie Home Assistant)", e_theme_dark: "Dunkel", e_theme_light: "Hell", e_hidden_presets: "Ausgeblendete Voreinstellungen",
       tmr: "Abschalt-Timer", tmr_in: "Ausschalten in", tmr_start: "Starten", tmr_at: "Aus um {0}", tmr_paused: "Pausiert", tmr_pause: "Pause", tmr_resume: "Fortsetzen", tmr_cancel: "Abbrechen", tmr_off_note: "Das Thermostat ist aus: Der Timer schaltet es am Ende trotzdem aus.", tmr_noauto: "Die automatische Abschaltung ist nicht eingerichtet: Bei 0 wird nichts ausgeschaltet.", tmr_install: "Einrichten", tmr_admin: "Ein Administrator muss dieses Menü einmal öffnen, um sie einzurichten.", tmr_err: "Einrichtung nicht möglich: {0}", e_timer_entity: "Abschalt-Timer (Timer-Entität)", e_timer_create: "Timer und automatische Abschaltung erstellen", e_timer_ok: "Automatische Abschaltung eingerichtet ✓", e_timer_help: "Option: eine Stoppuhr-Taste auf der Karte, um das Thermostat nach einer gewählten Dauer auszuschalten, mit Countdown.", e_hidden_modes: "Ausgeblendete Modi",
+      e_sec_power: "Ein / Aus", e_power_button: "Ein/Aus-Taste auf der Karte", e_power_mode: "Aktion der Taste", pm_hvac: "Aus-Modus des Thermostats (Standard)", pm_setpoint: "Aus-Sollwert (z. B. 0 °C, Mehrzonenanlagen)", pm_actions: "Eigene Aktionen", e_off_setpoint: "Aus-Sollwert", e_memory_entity: "Sollwert-Speicher (input_number)", e_default_setpoint: "Sollwert beim Einschalten, wenn nichts gespeichert ist", e_power_off_action: "Aktion beim Ausschalten", e_power_on_action: "Aktion beim Einschalten", e_off_entity: "Zustand „aus“: Entität (leer = dieses Thermostat)", e_off_attribute: "Zustand „aus“: Attribut (leer = Zustand)", e_off_value: "Zustand „aus“: Wert", e_off_help: "Leer: aus, wenn der Modus Aus ist (oder, im Aus-Sollwert-Modus, wenn der Sollwert dem Aus-Sollwert entspricht).", e_sec_range: "Sollwertbereiche nach Zentrale", e_range_entity: "Zentrale (climate), die den Modus vorgibt", e_heat_min: "Heizen: minimaler Sollwert", e_heat_max: "Heizen: maximaler Sollwert", e_cool_min: "Kühlen: minimaler Sollwert", e_cool_max: "Kühlen: maximaler Sollwert", e_step: "Schrittweite", e_mem_create: "Sollwert-Speicher erstellen", e_mem_ok: "Sollwert-Speicher erstellt ✓", e_mem_help: "Der Sollwert wird beim Ausschalten gespeichert und beim Einschalten wiederhergestellt, von jedem Gerät aus.", pw_on: "Einschalten", pw_off: "Ausschalten",
       e_info_heat: "Heizrate (%)", e_info_power: "Mittlere Leistung (W)", e_info_ext: "Außentemperatur", e_info_bar: "Heizbalken",
       g_temp: "Temperatur", g_sensor: " · Sensor", g_loading: "Wird geladen…", g_error: "Verlauf nicht verfügbar: {0}", g_nodata: "Keine Temperaturdaten in diesem Zeitraum.",
       g_current: "Aktuell", g_min: "Min", g_max: "Max", g_avg: "Mittel", g_heat: "Heizen", g_cool: "Kühlen", g_setpoint: "Sollwert {0}°",
@@ -265,6 +267,7 @@
       e_layout_full: "Full (with dial)", e_layout_compact: "Compact (wide, without dial)",
       e_theme: "Theme", e_theme_auto: "Automatic (follows Home Assistant)", e_theme_dark: "Dark", e_theme_light: "Light", e_hidden_presets: "Hidden presets",
       tmr: "Off timer", tmr_in: "Turn off in", tmr_start: "Start", tmr_at: "Off at {0}", tmr_paused: "Paused", tmr_pause: "Pause", tmr_resume: "Resume", tmr_cancel: "Cancel", tmr_off_note: "The thermostat is off: the timer will still turn it off at the end.", tmr_noauto: "The automatic turn-off is not installed: nothing will turn off at 0.", tmr_install: "Install", tmr_admin: "An administrator must open this menu once to install it.", tmr_err: "Could not install: {0}", e_timer_entity: "Off timer (timer entity)", e_timer_create: "Create the timer and the automatic turn-off", e_timer_ok: "Automatic turn-off installed ✓", e_timer_help: "Option: a stopwatch button on the card to turn the thermostat off after a chosen time, with a countdown.", e_hidden_modes: "Hidden modes",
+      e_sec_power: "On / Off", e_power_button: "On/Off button on the card", e_power_mode: "Button action", pm_hvac: "Thermostat Off mode (default)", pm_setpoint: "Off setpoint (e.g. 0 °C, multi-zone systems)", pm_actions: "Custom actions", e_off_setpoint: "Off setpoint", e_memory_entity: "Setpoint memory (input_number)", e_default_setpoint: "Setpoint when turning on if nothing is stored", e_power_off_action: "Action when turning off", e_power_on_action: "Action when turning on", e_off_entity: "“Off” state: entity (empty = this thermostat)", e_off_attribute: "“Off” state: attribute (empty = state)", e_off_value: "“Off” state: value", e_off_help: "Empty: off when the mode is Off (or, in off-setpoint mode, when the setpoint equals the off setpoint).", e_sec_range: "Setpoint ranges from a central unit", e_range_entity: "Central unit (climate) giving the mode", e_heat_min: "Heat: minimum setpoint", e_heat_max: "Heat: maximum setpoint", e_cool_min: "Cool: minimum setpoint", e_cool_max: "Cool: maximum setpoint", e_step: "Step", e_mem_create: "Create the setpoint memory", e_mem_ok: "Setpoint memory created ✓", e_mem_help: "The setpoint is stored when turning off and restored when turning on, from any device.", pw_on: "Turn on", pw_off: "Turn off",
       e_info_heat: "Heating rate (%)", e_info_power: "Average power (W)", e_info_ext: "Outdoor temperature", e_info_bar: "Heating bar",
       g_temp: "Temperature", g_sensor: " · sensor", g_loading: "Loading…", g_error: "History unavailable: {0}", g_nodata: "No temperature data for this period.",
       g_current: "Current", g_min: "Min", g_max: "Max", g_avg: "Average", g_heat: "Heating", g_cool: "Cooling", g_setpoint: "setpoint {0}°",
@@ -454,6 +457,7 @@
       e_layout_compact: "Compacta (a lo ancho, sin la rueda)",
       e_theme: "Tema", e_theme_auto: "Automático (como Home Assistant)", e_theme_dark: "Oscuro", e_theme_light: "Claro", e_hidden_presets: "Preajustes ocultos",
       tmr: "Apagado programado", tmr_in: "Apagar en", tmr_start: "Iniciar", tmr_at: "Apagado a las {0}", tmr_paused: "En pausa", tmr_pause: "Pausa", tmr_resume: "Reanudar", tmr_cancel: "Cancelar", tmr_off_note: "El termostato está apagado: el temporizador lo apagará igualmente al final.", tmr_noauto: "El apagado automático no está instalado: al llegar a 0 no se apagará nada.", tmr_install: "Instalar", tmr_admin: "Un administrador debe abrir este menú una vez para instalarlo.", tmr_err: "No se pudo instalar: {0}", e_timer_entity: "Temporizador de apagado (entidad timer)", e_timer_create: "Crear el temporizador y el apagado automático", e_timer_ok: "Apagado automático instalado ✓", e_timer_help: "Opción: un botón de cronómetro en la tarjeta para apagar el termostato tras el tiempo elegido, con cuenta atrás.", e_hidden_modes: "Modos ocultos",
+      e_sec_power: "Encendido / Apagado", e_power_button: "Botón de encendido/apagado en la tarjeta", e_power_mode: "Acción del botón", pm_hvac: "Modo Apagado del termostato (por defecto)", pm_setpoint: "Consigna de apagado (p. ej. 0 °C, instalaciones multizona)", pm_actions: "Acciones personalizadas", e_off_setpoint: "Consigna de apagado", e_memory_entity: "Memoria de la consigna (input_number)", e_default_setpoint: "Consigna al encender si no hay nada guardado", e_power_off_action: "Acción al apagar", e_power_on_action: "Acción al encender", e_off_entity: "Estado «apagado»: entidad (vacío = este termostato)", e_off_attribute: "Estado «apagado»: atributo (vacío = estado)", e_off_value: "Estado «apagado»: valor", e_off_help: "Vacío: apagado cuando el modo es Apagado (o, en modo consigna de apagado, cuando la consigna es la de apagado).", e_sec_range: "Rangos de consigna según una central", e_range_entity: "Central (climate) que da el modo", e_heat_min: "Calor: consigna mínima", e_heat_max: "Calor: consigna máxima", e_cool_min: "Frío: consigna mínima", e_cool_max: "Frío: consigna máxima", e_step: "Paso", e_mem_create: "Crear la memoria de consigna", e_mem_ok: "Memoria de consigna creada ✓", e_mem_help: "La consigna se guarda al apagar y se restablece al encender, desde cualquier dispositivo.", pw_on: "Encender", pw_off: "Apagar",
       e_info_heat: "Tasa de calefacción (%)",
       e_info_power: "Potencia media (W)",
       e_info_ext: "Temperatura exterior",
@@ -661,6 +665,7 @@
       e_layout_compact: "Compatta (in larghezza, senza ghiera)",
       e_theme: "Tema", e_theme_auto: "Automatico (come Home Assistant)", e_theme_dark: "Scuro", e_theme_light: "Chiaro", e_hidden_presets: "Preset nascosti",
       tmr: "Spegnimento programmato", tmr_in: "Spegni tra", tmr_start: "Avvia", tmr_at: "Spegnimento alle {0}", tmr_paused: "In pausa", tmr_pause: "Pausa", tmr_resume: "Riprendi", tmr_cancel: "Annulla", tmr_off_note: "Il termostato è spento: il timer lo spegnerà comunque alla fine.", tmr_noauto: "Lo spegnimento automatico non è installato: a 0 non si spegnerà nulla.", tmr_install: "Installa", tmr_admin: "Un amministratore deve aprire questo menu una volta per installarlo.", tmr_err: "Installazione impossibile: {0}", e_timer_entity: "Timer di spegnimento (entità timer)", e_timer_create: "Crea il timer e lo spegnimento automatico", e_timer_ok: "Spegnimento automatico installato ✓", e_timer_help: "Opzione: un pulsante cronometro sulla scheda per spegnere il termostato dopo il tempo scelto, con conto alla rovescia.", e_hidden_modes: "Modalità nascoste",
+      e_sec_power: "Acceso / Spento", e_power_button: "Pulsante acceso/spento sulla scheda", e_power_mode: "Azione del pulsante", pm_hvac: "Modalità Spento del termostato (predefinita)", pm_setpoint: "Setpoint di spegnimento (es. 0 °C, impianti multizona)", pm_actions: "Azioni personalizzate", e_off_setpoint: "Setpoint di spegnimento", e_memory_entity: "Memoria del setpoint (input_number)", e_default_setpoint: "Setpoint all'accensione se non c'è nulla in memoria", e_power_off_action: "Azione allo spegnimento", e_power_on_action: "Azione all'accensione", e_off_entity: "Stato «spento»: entità (vuoto = questo termostato)", e_off_attribute: "Stato «spento»: attributo (vuoto = stato)", e_off_value: "Stato «spento»: valore", e_off_help: "Vuoto: spento quando la modalità è Spento (o, in modalità setpoint di spegnimento, quando il setpoint è quello di spegnimento).", e_sec_range: "Intervalli di setpoint da una centrale", e_range_entity: "Centrale (climate) che dà la modalità", e_heat_min: "Caldo: setpoint minimo", e_heat_max: "Caldo: setpoint massimo", e_cool_min: "Freddo: setpoint minimo", e_cool_max: "Freddo: setpoint massimo", e_step: "Passo", e_mem_create: "Crea la memoria del setpoint", e_mem_ok: "Memoria del setpoint creata ✓", e_mem_help: "Il setpoint viene salvato allo spegnimento e ripristinato all'accensione, da qualsiasi dispositivo.", pw_on: "Accendi", pw_off: "Spegni",
       e_info_heat: "Tasso di riscaldamento (%)",
       e_info_power: "Potenza media (W)",
       e_info_ext: "Temperatura esterna",
@@ -868,6 +873,7 @@
       e_layout_compact: "Compact (breed, zonder draaiknop)",
       e_theme: "Thema", e_theme_auto: "Automatisch (zoals Home Assistant)", e_theme_dark: "Donker", e_theme_light: "Licht", e_hidden_presets: "Verborgen voorinstellingen",
       tmr: "Uitschakeltimer", tmr_in: "Uitschakelen over", tmr_start: "Starten", tmr_at: "Uit om {0}", tmr_paused: "Gepauzeerd", tmr_pause: "Pauze", tmr_resume: "Hervatten", tmr_cancel: "Annuleren", tmr_off_note: "De thermostaat staat uit: de timer schakelt hem aan het einde toch uit.", tmr_noauto: "De automatische uitschakeling is niet geïnstalleerd: bij 0 wordt niets uitgeschakeld.", tmr_install: "Installeren", tmr_admin: "Een beheerder moet dit menu één keer openen om het te installeren.", tmr_err: "Installeren mislukt: {0}", e_timer_entity: "Uitschakeltimer (timer-entiteit)", e_timer_create: "Timer en automatische uitschakeling maken", e_timer_ok: "Automatische uitschakeling geïnstalleerd ✓", e_timer_help: "Optie: een stopwatchknop op de kaart om de thermostaat na een gekozen tijd uit te schakelen, met aftelling.", e_hidden_modes: "Verborgen modi",
+      e_sec_power: "Aan / Uit", e_power_button: "Aan/uit-knop op de kaart", e_power_mode: "Actie van de knop", pm_hvac: "Uit-modus van de thermostaat (standaard)", pm_setpoint: "Uit-setpoint (bijv. 0 °C, multizone-installaties)", pm_actions: "Eigen acties", e_off_setpoint: "Uit-setpoint", e_memory_entity: "Setpointgeheugen (input_number)", e_default_setpoint: "Setpoint bij inschakelen als er niets is opgeslagen", e_power_off_action: "Actie bij uitschakelen", e_power_on_action: "Actie bij inschakelen", e_off_entity: "Toestand „uit”: entiteit (leeg = deze thermostaat)", e_off_attribute: "Toestand „uit”: attribuut (leeg = toestand)", e_off_value: "Toestand „uit”: waarde", e_off_help: "Leeg: uit als de modus Uit is (of, in uit-setpoint-modus, als het setpoint gelijk is aan het uit-setpoint).", e_sec_range: "Setpointbereiken volgens een centrale", e_range_entity: "Centrale (climate) die de modus bepaalt", e_heat_min: "Verwarmen: minimaal setpoint", e_heat_max: "Verwarmen: maximaal setpoint", e_cool_min: "Koelen: minimaal setpoint", e_cool_max: "Koelen: maximaal setpoint", e_step: "Stap", e_mem_create: "Setpointgeheugen maken", e_mem_ok: "Setpointgeheugen gemaakt ✓", e_mem_help: "Het setpoint wordt bij uitschakelen opgeslagen en bij inschakelen hersteld, vanaf elk apparaat.", pw_on: "Inschakelen", pw_off: "Uitschakelen",
       e_info_heat: "Verwarmingsgraad (%)",
       e_info_power: "Gemiddeld vermogen (W)",
       e_info_ext: "Buitentemperatuur",
@@ -1075,6 +1081,7 @@
       e_layout_compact: "Compacta (em largura, sem a roda)",
       e_theme: "Tema", e_theme_auto: "Automático (como o Home Assistant)", e_theme_dark: "Escuro", e_theme_light: "Claro", e_hidden_presets: "Predefinições ocultas",
       tmr: "Desligar programado", tmr_in: "Desligar em", tmr_start: "Iniciar", tmr_at: "Desliga às {0}", tmr_paused: "Em pausa", tmr_pause: "Pausa", tmr_resume: "Retomar", tmr_cancel: "Cancelar", tmr_off_note: "O termóstato está desligado: o temporizador desliga-o na mesma no fim.", tmr_noauto: "O desligar automático não está instalado: ao chegar a 0 nada será desligado.", tmr_install: "Instalar", tmr_admin: "Um administrador tem de abrir este menu uma vez para o instalar.", tmr_err: "Não foi possível instalar: {0}", e_timer_entity: "Temporizador para desligar (entidade timer)", e_timer_create: "Criar o temporizador e o desligar automático", e_timer_ok: "Desligar automático instalado ✓", e_timer_help: "Opção: um botão de cronómetro no cartão para desligar o termóstato após o tempo escolhido, com contagem decrescente.", e_hidden_modes: "Modos ocultos",
+      e_sec_power: "Ligar / Desligar", e_power_button: "Botão ligar/desligar no cartão", e_power_mode: "Ação do botão", pm_hvac: "Modo Desligado do termóstato (predefinido)", pm_setpoint: "Consigna de desligar (ex. 0 °C, instalações multizona)", pm_actions: "Ações personalizadas", e_off_setpoint: "Consigna de desligar", e_memory_entity: "Memória da consigna (input_number)", e_default_setpoint: "Consigna ao ligar se nada estiver memorizado", e_power_off_action: "Ação ao desligar", e_power_on_action: "Ação ao ligar", e_off_entity: "Estado «desligado»: entidade (vazio = este termóstato)", e_off_attribute: "Estado «desligado»: atributo (vazio = estado)", e_off_value: "Estado «desligado»: valor", e_off_help: "Vazio: desligado quando o modo é Desligado (ou, no modo consigna de desligar, quando a consigna é a de desligar).", e_sec_range: "Intervalos de consigna segundo uma central", e_range_entity: "Central (climate) que dá o modo", e_heat_min: "Aquecer: consigna mínima", e_heat_max: "Aquecer: consigna máxima", e_cool_min: "Arrefecer: consigna mínima", e_cool_max: "Arrefecer: consigna máxima", e_step: "Passo", e_mem_create: "Criar a memória da consigna", e_mem_ok: "Memória da consigna criada ✓", e_mem_help: "A consigna é guardada ao desligar e reposta ao ligar, a partir de qualquer dispositivo.", pw_on: "Ligar", pw_off: "Desligar",
       e_info_heat: "Taxa de aquecimento (%)",
       e_info_power: "Potência média (W)",
       e_info_ext: "Temperatura exterior",
@@ -1282,6 +1289,7 @@
       e_layout_compact: "Kompaktowy (szeroki, bez pokrętła)",
       e_theme: "Motyw", e_theme_auto: "Automatyczny (jak Home Assistant)", e_theme_dark: "Ciemny", e_theme_light: "Jasny", e_hidden_presets: "Ukryte ustawienia",
       tmr: "Wyłącznik czasowy", tmr_in: "Wyłącz za", tmr_start: "Start", tmr_at: "Wyłączenie o {0}", tmr_paused: "Wstrzymany", tmr_pause: "Pauza", tmr_resume: "Wznów", tmr_cancel: "Anuluj", tmr_off_note: "Termostat jest wyłączony: timer i tak go wyłączy na końcu.", tmr_noauto: "Automatyczne wyłączanie nie jest zainstalowane: po dojściu do 0 nic się nie wyłączy.", tmr_install: "Zainstaluj", tmr_admin: "Administrator musi raz otworzyć to menu, aby je zainstalować.", tmr_err: "Nie można zainstalować: {0}", e_timer_entity: "Wyłącznik czasowy (encja timer)", e_timer_create: "Utwórz timer i automatyczne wyłączanie", e_timer_ok: "Automatyczne wyłączanie zainstalowane ✓", e_timer_help: "Opcja: przycisk stopera na karcie, aby wyłączyć termostat po wybranym czasie, z odliczaniem.", e_hidden_modes: "Ukryte tryby",
+      e_sec_power: "Włącz / Wyłącz", e_power_button: "Przycisk włącz/wyłącz na karcie", e_power_mode: "Działanie przycisku", pm_hvac: "Tryb Wyłączony termostatu (domyślnie)", pm_setpoint: "Nastawa wyłączenia (np. 0 °C, instalacje wielostrefowe)", pm_actions: "Własne akcje", e_off_setpoint: "Nastawa wyłączenia", e_memory_entity: "Pamięć nastawy (input_number)", e_default_setpoint: "Nastawa po włączeniu, jeśli nic nie zapamiętano", e_power_off_action: "Akcja przy wyłączaniu", e_power_on_action: "Akcja przy włączaniu", e_off_entity: "Stan „wyłączony”: encja (puste = ten termostat)", e_off_attribute: "Stan „wyłączony”: atrybut (puste = stan)", e_off_value: "Stan „wyłączony”: wartość", e_off_help: "Puste: wyłączony, gdy tryb to Wyłączony (lub, w trybie nastawy wyłączenia, gdy nastawa równa się nastawie wyłączenia).", e_sec_range: "Zakresy nastaw według centrali", e_range_entity: "Centrala (climate) podająca tryb", e_heat_min: "Grzanie: nastawa minimalna", e_heat_max: "Grzanie: nastawa maksymalna", e_cool_min: "Chłodzenie: nastawa minimalna", e_cool_max: "Chłodzenie: nastawa maksymalna", e_step: "Krok", e_mem_create: "Utwórz pamięć nastawy", e_mem_ok: "Pamięć nastawy utworzona ✓", e_mem_help: "Nastawa jest zapamiętywana przy wyłączaniu i przywracana przy włączaniu, z dowolnego urządzenia.", pw_on: "Włącz", pw_off: "Wyłącz",
       e_info_heat: "Stopień grzania (%)",
       e_info_power: "Średnia moc (W)",
       e_info_ext: "Temperatura zewnętrzna",
@@ -1532,7 +1540,7 @@
       const c = this._config, reg = this._hass && this._hass.entities;
       if (this._w && this._wCfg === c && this._wReg === reg) return this._w;
       this._wCfg = c; this._wReg = reg;
-      return (this._w = [c.entity, c.temperature_sensor, ...(c.badges || []).slice(0, 4), c.timer_entity, this._tmAutoEntity(),
+      return (this._w = [c.entity, c.temperature_sensor, ...(c.badges || []).slice(0, 4), c.timer_entity, this._tmAutoEntity(), c.off_entity, c.memory_entity, c.range_entity,
         ...(c.vtherm ? [this._inhSwitch(), this._assSwitch(), this._assModeSel()] : [])].filter(Boolean));
     }
     // une valeur optimiste attend encore la confirmation de Home Assistant
@@ -1630,6 +1638,7 @@
             <button class="lockb" id="lockb"><ha-icon id="locki" icon="mdi:lock"></ha-icon><span id="lockt"></span></button>
             <button class="tmb" id="tmb" title="${tr("tmr")}"><ha-icon id="tmi" icon="mdi:timer-outline"></ha-icon><span id="tmt"></span></button>
             <button class="hcur curbtn" id="hcur" title="${tr("history")}"><ha-icon icon="mdi:home-thermometer-outline"></ha-icon><span id="hcurt"></span></button>
+            <button class="pwb" id="pwb"><ha-icon icon="mdi:power"></ha-icon></button>
           </div>
           <div class="vb" id="vb"></div>
           <div class="main">
@@ -1691,6 +1700,7 @@
         this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: this._config.entity }, bubbles: true, composed: true }));
       });
       $("lockb").addEventListener("click", (e) => { e.stopPropagation(); this._toggleLock(); });
+      $("pwb").addEventListener("click", (e) => { e.stopPropagation(); this._togglePower(); });
       $("tmb").addEventListener("click", (e) => { e.stopPropagation(); if (this._guard()) return; this._sheet = "timer"; this._renderSheet(); });
       const openGraph = (e) => { e.stopPropagation(); this._openGraph(); };
       $("hcur").addEventListener("click", openGraph);
@@ -1741,6 +1751,7 @@
       };
       dial.addEventListener("pointerdown", (e) => {
         if (!e.target.classList.contains("hit") && e.target.id !== "knob") return;
+        if (this._zoneOff()) return;
         if (this._guard()) return;
         if (this._fanOnly()) {
           e.preventDefault();
@@ -1933,13 +1944,97 @@
     }
     _lbl(attr, v) { return attrLabel(this._hass, this._so, attr, v); }
 
+    // ---------- Marche / Arrêt (#21) ----------
+    // « éteint » personnalisé : une entité ou un attribut qui vaut une valeur, ou la consigne d'arrêt (mode setpoint).
+    // null = pas de détection personnalisée (éteint = mode Arrêt, comme avant)
+    _offCustom() {
+      const c = this._config;
+      const hasVal = c.off_value !== undefined && c.off_value !== null && String(c.off_value) !== "";
+      if (!hasVal && c.power_mode !== "setpoint") return null;
+      let v;
+      if (hasVal) {
+        const ent = c.off_entity || c.entity, attr = c.off_attribute;
+        if (ent === c.entity) v = this._val(attr || "state");
+        else { const so = this._hass && this._hass.states[ent]; if (!so) return null; v = attr ? so.attributes[attr] : so.state; }
+        const want = c.off_value;
+        if (v == null) return false;
+        const a = parseFloat(v), b = parseFloat(want);
+        return !isNaN(a) && !isNaN(b) && String(want).trim() !== "" ? a === b : String(v) === String(want);
+      }
+      v = this._target();
+      return v != null && Number(v) === Number(c.off_setpoint ?? 0);
+    }
+    // la pièce est éteinte alors que le thermostat reste dans un mode actif (centrale commune)
+    _zoneOff() { return this._offCustom() === true && this._val("state") !== "off"; }
+    _isOff() { return this._val("state") === "off" || this._offCustom() === true; }
+    _memKey() { return `holm-climate-mem-${this._config.entity}`; }
+    _memSetpoint() {
+      const c = this._config, m = c.memory_entity && this._hass && this._hass.states[c.memory_entity];
+      const v = m ? parseFloat(m.state) : NaN;
+      if (!isNaN(v) && v !== Number(c.off_setpoint ?? 0)) return v;
+      let l = NaN; try { l = parseFloat(localStorage.getItem(this._memKey())); } catch (e) { /* navigateur privé */ }
+      if (!isNaN(l)) return l;
+      const d = parseFloat(c.default_setpoint);
+      return isNaN(d) ? null : d;
+    }
+    _memSave(t) {
+      const c = this._config;
+      if (t == null || Number(t) === Number(c.off_setpoint ?? 0)) return;
+      try { localStorage.setItem(this._memKey(), String(t)); } catch (e) { /* navigateur privé */ }
+      if (c.memory_entity && this._hass) this._hass.callService("input_number", "set_value", { entity_id: c.memory_entity, value: Number(t) }).catch(() => {});
+    }
+    _togglePower() {
+      if (this._guard()) return;
+      const c = this._config, pm = c.power_mode || "hvac", off = this._isOff();
+      if (pm === "actions") {
+        const act = off ? c.power_on_action : c.power_off_action;
+        if (act) this.dispatchEvent(new CustomEvent("hass-action", { bubbles: true, composed: true, detail: { config: { entity: c.entity, tap_action: act }, action: "tap" } }));
+        return;
+      }
+      if (pm === "setpoint") {
+        let t;
+        if (!off) { this._memSave(this._target()); t = Number(c.off_setpoint ?? 0); }
+        else { t = this._memSetpoint(); if (t == null) t = this._range().min; }
+        clearTimeout(this._tTimer); this._pendingT = null;
+        this._set("temperature", t);
+        this._call("set_temperature", { temperature: t });
+        // thermostat réellement sur Arrêt : on le remet aussi en marche
+        if (off && this._val("state") === "off") this._hvacOn();
+        this._render();
+        return;
+      }
+      if (!off) {
+        try { localStorage.setItem(`holm-climate-mode-${c.entity}`, this._val("state")); } catch (e) { /* navigateur privé */ }
+        this._set("state", "off");
+        this._call("set_hvac_mode", { hvac_mode: "off" });
+      } else this._hvacOn();
+      this._render();
+    }
+    _hvacOn() {
+      const hm = ((this._so && this._so.attributes.hvac_modes) || []).filter((m) => m !== "off");
+      let m = null; try { m = localStorage.getItem(`holm-climate-mode-${this._config.entity}`); } catch (e) { /* navigateur privé */ }
+      if (!hm.includes(m)) m = hm.includes("heat") ? "heat" : hm[0];
+      if (!m) return;
+      this._set("state", m);
+      this._call("set_hvac_mode", { hvac_mode: m });
+    }
+
     // ---------- helpers ----------
     _range() {
       const a = this._so ? this._so.attributes : {};
       let min = Number(a.min_temp ?? 7), max = Number(a.max_temp ?? 35);
-      const step = Number(a.target_temp_step || (this._hass?.config?.unit_system?.temperature === "°F" ? 1 : 0.5));
+      const cs = parseFloat(this._config.step);
+      const step = cs > 0 ? cs : Number(a.target_temp_step || (this._hass?.config?.unit_system?.temperature === "°F" ? 1 : 0.5));
       // consignes mini / maxi de la carte, dans les limites de l'appareil
-      const cMin = parseFloat(this._config.min_temp), cMax = parseFloat(this._config.max_temp);
+      let cMin = parseFloat(this._config.min_temp), cMax = parseFloat(this._config.max_temp);
+      // #21 : plages selon le mode d'une centrale (chauffage / clim)
+      const ce = this._config.range_entity && this._hass && this._hass.states[this._config.range_entity];
+      const rk = ce ? (ce.state === "heat" ? "heat" : ce.state === "cool" ? "cool" : null) : null;
+      if (rk) {
+        const r0 = parseFloat(this._config[rk + "_min"]), r1 = parseFloat(this._config[rk + "_max"]);
+        if (!isNaN(r0)) cMin = r0;
+        if (!isNaN(r1)) cMax = r1;
+      }
       const lo = isNaN(cMin) ? min : Math.max(min, cMin), hi = isNaN(cMax) ? max : Math.min(max, cMax);
       if (lo < hi) { min = lo; max = hi; }
       return { min, max, step };
@@ -1969,6 +2064,7 @@
       return this._val("state") === "fan_only" && this._target() == null && this._so && (this._so.attributes.fan_modes || []).length > 0;
     }
     _nudge(dir) {
+      if (this._zoneOff()) return;
       if (this._guard()) return;
       if (this._fanOnly()) {
         const list = this._so.attributes.fan_modes, i = list.indexOf(this._val("fan_mode"));
@@ -2011,9 +2107,16 @@
       card.classList.remove("unavail");
       this._renderLock();
       const a = so.attributes;
-      const mode = this._val("state");
+      const realMode = this._val("state");
+      const zoff = this._zoneOff();   // #21 : pièce éteinte, thermostat resté dans un mode actif
+      const mode = zoff ? "off" : realMode;
+      this._dispMode = mode;
+      card.classList.toggle("zoff", zoff);
+      const pwOn = !!this._config.power_button;
+      card.classList.toggle("haspw", pwOn);
+      if (pwOn) { const isOff = this._isOff(), pb = $("pwb"); pb.classList.toggle("on", !isOff); pb.title = isOff ? tr("pw_on") : tr("pw_off"); pb.setAttribute("aria-label", pb.title); }
       const meta = MODE_META[mode] || MODE_META.off;
-      const action = this._opt.state ? (mode === "off" ? "off" : "pending") : a.hvac_action || (mode === "off" ? "off" : null);
+      const action = zoff ? "off" : this._opt.state ? (mode === "off" ? "off" : "pending") : a.hvac_action || (mode === "off" ? "off" : null);
       const active = ["heating", "cooling", "drying", "fan", "preheating"].includes(action) || (action == null && mode !== "off") || action === "pending";
 
       card.dataset.mode = mode;
@@ -2058,7 +2161,8 @@
       if (vt && vt.timed) { if (!this._tick) this._tick = setInterval(() => this._so && this._render(), 30000); }
       else if (this._tick) { clearInterval(this._tick); this._tick = null; }
 
-      const t = this._drag ? this._drag.t : this._target();
+      // pièce éteinte : on montre la dernière consigne mémorisée, grisée, au lieu de la consigne d'arrêt
+      const t = this._drag ? this._drag.t : zoff ? this._memSetpoint() : this._target();
       this._paintDial(t);
       const cur = this._curTemp();
       $("curt").textContent = cur != null ? `${fmt(cur, 0.1)}°` : "–";
@@ -2071,7 +2175,7 @@
         $("cur").style.display = "";
       } else $("cur").style.display = "none";
 
-      this._renderModes(mode, a.hvac_modes || []);
+      this._renderModes(realMode, a.hvac_modes || []);
       this._renderChips(a);
       this._renderTimer();
       if (this._sheet && this._sheet !== "lock") this._renderSheet();
@@ -2177,13 +2281,13 @@
       const [ip, dp] = fmt(cur, 0.1).split(I18N[LANG].dec);
       $("tgt").textContent = ip;
       $("dec").textContent = dp != null ? I18N[LANG].dec + dp : "";
-      $("lbl").textContent = this._val("state") === "off" ? modeLabel("off") : tr("room_temp");
+      $("lbl").textContent = (this._dispMode || this._val("state")) === "off" ? modeLabel("off") : tr("room_temp");
       const { step } = this._range();
       $("curt").textContent = `${fmt(t, step)}°`;
     }
     _paintDial(t) {
       const $ = this.$;
-      const mode = this._val("state");
+      const mode = this._dispMode || this._val("state");
       const { step: st } = this._range();
       const fanOnly = this._fanOnly();
       const fanTxt = fanOnly ? this._lbl("fan_mode", this._val("fan_mode")) : "";
@@ -2656,6 +2760,18 @@
       .lockb.open { color: var(--tx2); background: rgba(var(--ov),.06); box-shadow: inset 0 0 0 1px rgba(var(--ov),.08); }
       .lockb ha-icon { --mdc-icon-size: 17px; }
       ha-card[data-layout] .lockb:not([style*="none"]) + .hcur, ha-card[data-layout] .lockb:not([style*="none"]) + .tmb { margin-left: 0; }
+      /* #21 : bouton Marche / Arrêt dans l'entête ; pièce éteinte : consigne mémorisée grisée, réglages désactivés */
+      .pwb { display: none; flex: 0 0 auto; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; place-items: center;
+        color: var(--tx2); background: rgba(var(--ov),.07); box-shadow: inset 0 0 0 1px rgba(var(--ov),.1); transition: background .2s, color .2s, transform .1s; }
+      ha-card.haspw .pwb { display: grid; }
+      .pwb ha-icon { --mdc-icon-size: 19px; }
+      .pwb.on { color: rgb(var(--m)); background: rgba(var(--m), .18); box-shadow: inset 0 0 0 1px rgba(var(--m), .45), 0 0 14px rgba(var(--m), .25); }
+      .pwb:active { transform: scale(.92); }
+      ha-card.haspw:not(:has(.lockb:not([style*="none"]))):not(:has(.tmb:not([style*="none"]))) .hcur { margin-left: auto; }
+      ha-card:not([data-layout="compact"]).haspw .pwb { margin-left: auto; }
+      ha-card.zoff .cbtn, ha-card.zoff .step { opacity: .3; pointer-events: none; }
+      ha-card.zoff .ctgt, ha-card.zoff .target { opacity: .5; }
+      ha-card.zoff .knob { display: none; }
       /* minuteur d'arrêt : chronomètre dans l'entête, décompte quand il tourne */
       .tmb { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; height: 30px; min-width: 30px; padding: 0 7px; border: 0; border-radius: 10px; cursor: pointer;
         color: var(--tx2); background: rgba(var(--ov),.06); box-shadow: inset 0 0 0 1px rgba(var(--ov),.08); font: 700 12.5px inherit; font-variant-numeric: tabular-nums; }
@@ -3057,7 +3173,7 @@
         ];
         this._base = f.schema;
         f.computeLabel = (s) => (has("e_" + s.name) ? tr("e_" + s.name) : s.name);
-        f.computeHelper = (s) => (s.name === "timer_entity" ? tr("e_timer_help") : undefined);
+        f.computeHelper = (s) => (s.name === "timer_entity" ? tr("e_timer_help") : s.name === "off_value" ? tr("e_off_help") : s.name === "memory_entity" ? tr("e_mem_help") : undefined);
         f.addEventListener("value-changed", (ev) => {
           ev.stopPropagation();
           const v = { ...ev.detail.value };
@@ -3069,6 +3185,16 @@
           if (!Array.isArray(v.hidden_modes) || !v.hidden_modes.length) delete v.hidden_modes;
           if (!v.timer_entity) delete v.timer_entity;
           if (Number(v.graph_hours) === 24) delete v.graph_hours;
+          // #21 : Marche / Arrêt et plages selon une centrale
+          if (!v.power_button) delete v.power_button;
+          if (!v.power_mode || v.power_mode === "hvac") delete v.power_mode;
+          if (v.power_mode !== "setpoint") { delete v.off_setpoint; delete v.memory_entity; delete v.default_setpoint; }
+          if (v.power_mode !== "actions") { delete v.power_off_action; delete v.power_on_action; }
+          if (Number(v.off_setpoint) === 0) delete v.off_setpoint;
+          for (const k of ["memory_entity", "default_setpoint", "power_off_action", "power_on_action", "off_entity", "off_attribute", "off_value", "range_entity", "heat_min", "heat_max", "cool_min", "cool_max", "step"])
+            if (v[k] === "" || v[k] == null || (typeof v[k] === "object" && !Object.keys(v[k]).length)) delete v[k];
+          if (!v.off_value) { delete v.off_entity; delete v.off_attribute; }
+          if (!v.range_entity) { delete v.heat_min; delete v.heat_max; delete v.cool_min; delete v.cool_max; }
           if (!v.lock) { delete v.lock; delete v.lock_delay; } else if (v.lock_delay == null || v.lock_delay === "" || Number(v.lock_delay) === 30) delete v.lock_delay;
           if (!v.vtherm) { delete v.vtherm; delete v.vtherm_info; delete v.vtherm_inhibition_bypass; delete v.vtherm_auto_start_stop; delete v.vtherm_auto_start_stop_mode; }
           if (Array.isArray(v.vtherm_info) && ["heat", "power", "ext", "bar"].every((k) => v.vtherm_info.includes(k)) && v.vtherm_info.length === 4) delete v.vtherm_info;
@@ -3082,6 +3208,9 @@
         });
         this._form = f;
         this.appendChild(f);
+        this._memBox = document.createElement("div");
+        this._memBox.style.cssText = "margin:10px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px";
+        this.appendChild(this._memBox);
         this._tmBox = document.createElement("div");
         this._tmBox.className = "tmbox";
         this._tmBox.style.cssText = "margin:12px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px";
@@ -3093,7 +3222,8 @@
       const vtOn = isVt && !!this._config.vtherm;
       const presetList = (so && so.attributes.preset_modes) || [];
       const modeList = (so && so.attributes.hvac_modes) || [];
-      const key = `${isVt}|${vtOn}|${presetList.join(",")}|${modeList.join(",")}`;
+      const pm = this._config.power_mode || "hvac";
+      const key = `${isVt}|${vtOn}|${presetList.join(",")}|${modeList.join(",")}|${pm}|${this._config.off_entity || ""}|${this._config.entity}`;
       if (this._isVt !== key) {
         this._isVt = key;
         const vtExtra = [
@@ -3108,16 +3238,65 @@
         const presetField = presetList.length ? [{ name: "hidden_presets", selector: { select: { multiple: true, mode: "list", options: presetList.map((p) => ({ value: p, label: has("preset_" + p) ? tr("preset_" + p) : p })) } } }] : [];
         // modes masqués (#16) : choix parmi ceux du thermostat
         const modeField = modeList.length > 1 ? [{ name: "hidden_modes", selector: { select: { multiple: true, mode: "list", options: modeList.map((m) => ({ value: m, label: MODE_META[m] ? modeLabel(m) : m })) } } }] : [];
-        const base = [...this._base, ...modeField, ...presetField];
+        // #21 : Marche / Arrêt personnalisé et plages de consigne selon une centrale
+        const tnum = (name) => ({ name, selector: { number: { min: 0, max: 40, step: 0.5, mode: "box", unit_of_measurement: "°C" } } });
+        const powerSec = { type: "expandable", name: "power_sec", flatten: true, title: tr("e_sec_power"), icon: "mdi:power", schema: [
+          { name: "power_button", selector: { boolean: {} } },
+          { name: "power_mode", selector: { select: { mode: "dropdown", options: [{ value: "hvac", label: tr("pm_hvac") }, { value: "setpoint", label: tr("pm_setpoint") }, { value: "actions", label: tr("pm_actions") }] } } },
+          ...(pm === "setpoint" ? [{ type: "grid", name: "", schema: [tnum("off_setpoint"), tnum("default_setpoint")] }, { name: "memory_entity", selector: { entity: { domain: "input_number" } } }] : []),
+          ...(pm === "actions" ? [{ name: "power_off_action", selector: { ui_action: {} } }, { name: "power_on_action", selector: { ui_action: {} } }] : []),
+          { name: "off_entity", selector: { entity: {} } },
+          { type: "grid", name: "", schema: [
+            { name: "off_attribute", selector: { attribute: { entity_id: this._config.off_entity || this._config.entity } } },
+            { name: "off_value", selector: { text: {} } }] },
+        ] };
+        const rangeSec = { type: "expandable", name: "range_sec", flatten: true, title: tr("e_sec_range"), icon: "mdi:thermometer-lines", schema: [
+          { name: "range_entity", selector: { entity: { domain: "climate" } } },
+          { type: "grid", name: "", schema: [tnum("heat_min"), tnum("heat_max"), tnum("cool_min"), tnum("cool_max")] },
+          { name: "step", selector: { number: { min: 0.1, max: 5, step: 0.1, mode: "box", unit_of_measurement: "°C" } } },
+        ] };
+        const base = [...this._base, ...modeField, ...presetField, powerSec, rangeSec];
         // minuteur d'arrêt en dernier : juste au-dessus du bouton « Créer le minuteur »
         const timerField = [{ name: "timer_entity", selector: { entity: { domain: "timer" } } }];
         this._form.schema = isVt ? [...base, { name: "vtherm", selector: { boolean: {} } }, ...(vtOn ? vtExtra : []), ...timerField] : [...base, ...timerField];
       }
       this._form.hass = this._hass;
-      this._form.data = { show_modes: true, show_fan: true, show_preset: true, show_swing: true, layout: "full", main_value: "target", theme: "auto", graph_hours: 24, animations: true, lock_delay: 30, vtherm_info: ["heat", "power", "ext", "bar"], ...this._config };
+      this._form.data = { show_modes: true, show_fan: true, show_preset: true, show_swing: true, layout: "full", main_value: "target", theme: "auto", graph_hours: 24, animations: true, lock_delay: 30, vtherm_info: ["heat", "power", "ext", "bar"], power_mode: "hvac", off_setpoint: 0, ...this._config };
+      this._renderMemBox();
     }
   }
 
+
+  // éditeur (#21) : bouton « Créer la mémoire de consigne » (entrée input_number), en mode consigne d'arrêt, pour les administrateurs
+  HolmClimateCardEditor.prototype._renderMemBox = function () {
+    const box = this._memBox, h = this._hass, c = this._config;
+    if (!box || !h) return;
+    const admin = !!(h.user && h.user.is_admin);
+    const show = c.entity && c.power_mode === "setpoint" && (!c.memory_entity || this._memMsg);
+    const key = `${show}|${admin}|${this._memBusy}|${this._memMsg}`;
+    if (box._key === key) return;
+    box._key = key;
+    if (!show || (!admin && !this._memMsg)) { box.innerHTML = ""; return; }
+    box.innerHTML = this._memMsg ? `<span style="color:${this._memOk ? "var(--success-color, #43a047)" : "var(--error-color, #db4437)"}">${esc(this._memMsg)}</span>`
+      : `<button data-act="mem" style="height:36px;padding:0 14px;border-radius:10px;border:0;cursor:pointer;font:600 13px inherit;color:#fff;background:var(--primary-color)"${this._memBusy ? " disabled" : ""}>${esc(tr("e_mem_create"))}</button>`;
+    const b = box.querySelector("[data-act]");
+    if (b) b.addEventListener("click", async () => {
+      this._memBusy = true; this._renderMemBox();
+      try {
+        const so = h.states[c.entity];
+        const name = c.name || (so && so.attributes.friendly_name) || c.entity;
+        const r = await h.callWS({ type: "input_number/create", name: `${tr("setpoint")} · ${name}`, min: 0, max: 40, step: 0.5, mode: "box", unit_of_measurement: "°C", icon: "mdi:thermometer-lines" });
+        const id = `input_number.${r.id}`;
+        const cur = so && Number(so.attributes.temperature);
+        if (cur && cur !== Number(c.off_setpoint ?? 0)) await h.callService("input_number", "set_value", { entity_id: id, value: cur }).catch(() => {});
+        this._config = { ...this._config, memory_entity: id };
+        this._memOk = true; this._memMsg = tr("e_mem_ok");
+        this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this._config }, bubbles: true, composed: true }));
+      } catch (e) { this._memOk = false; this._memMsg = tr("tmr_err", (e && (e.body && e.body.message || e.message)) || String(e)); }
+      this._memBusy = false; box._key = null; this._renderMemBox();
+      setTimeout(() => { this._memMsg = null; box._key = null; this._renderMemBox(); }, 4000);
+    });
+  };
 
   // éditeur : bouton « Créer le minuteur et l'arrêt automatique » (administrateurs) et état de l'automatisation
   HolmClimateCardEditor.prototype._renderTimerBox = function () {
